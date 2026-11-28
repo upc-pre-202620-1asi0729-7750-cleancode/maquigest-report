@@ -3497,19 +3497,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Representa los agregados `Incident` y `Maintenance`, la entidad `MaintenanceActivity`, sus Value Objects, eventos y repositorios.
 
-**Conexión de la Capa:** Domain establece las reglas para registrar incidentes, gestionar mantenimientos y realizar el seguimiento de las actividades.
+**Conexión de la Capa:** Representa los agregados Incident, Maintenance y Notification, sus entidades, Value Objects, eventos y contratos de persistencia.
 
 #### A.1. Incident Aggregate
 
 ![Class Diagram — Maintenance Domain Incident Aggregate](./assets/md-images-chapter4/maintenance-domain-incident-agreggate.png)
 
-**Descripción:** Detalla el agregado `Incident`, sus atributos, estados, restricciones de alquiler, Value Objects e invariantes.
+**Descripción:** Detalla el modelo de dominio de los incidentes, sus restricciones de alquiler, estados, línea temporal y acontecimientos de notificación.
 
 #### A.2. Maintenance Aggregate
 
 ![Class Diagram — Maintenance Domain Maintenance Aggregate](./assets/md-images-chapter4/maintenance-domain-maintenance-agreggate.png)
 
-**Descripción:** Presenta el agregado `Maintenance`, sus estados, información del técnico, fechas y relación con las actividades de mantenimiento.
+**Descripción:** Representa el modelo de dominio del mantenimiento, sus estados, técnicos, Value Objects, costos conceptuales y eventos asociados.
+
+#### A.3. Notification Aggregate
+
+![Class Diagram — Maintenance Domain Notification Aggregate](./assets/md-images-chapter4/maintenance-domain-notification-aggregate.png)
+
+**Descripción:** Detalla las notificaciones de incidentes y mantenimiento, sus identificadores, tipos, estados de lectura y mecanismos de deduplicación.
 
 ### B. Application Layer
 
@@ -3517,19 +3523,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los servicios, ejecutores transaccionales y puertos que coordinan las operaciones de incidentes y mantenimientos.
 
-**Conexión de la Capa:** Application organiza los casos de uso mediante Domain y los contratos de integración con Inventory, Rentals y Subscriptions.
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, ejecutores transaccionales, puertos y event handlers del contexto Maintenance.
 
 #### B.1. Application Commands
 
 ![Class Diagram — Maintenance Application Commands](./assets/md-images-chapter4/maintenance-application-commands.png)
 
-**Descripción:** Detalla los comandos y servicios responsables de ejecutar operaciones que modifican el estado de incidentes y mantenimientos.
+**Descripción:** Representa los comandos y servicios responsables de gestionar incidentes, mantenimientos, reactivaciones y notificaciones.
 
 #### B.2. Application Queries
 
 ![Class Diagram — Maintenance Application Queries](./assets/md-images-chapter4/maintenance-application-queries.png)
 
-**Descripción:** Presenta las consultas, servicios de lectura y modelos de respuesta utilizados para recuperar información de mantenimiento.
+**Descripción:** Detalla los servicios de consulta de incidentes, mantenimientos, actividades, historial de maquinaria y notificaciones.
 
 ### C. Infrastructure Layer
 
@@ -3537,25 +3543,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Representa los componentes de persistencia, integración y publicación de eventos del contexto.
 
-**Conexión de la Capa:** Infrastructure implementa los contratos técnicos necesarios para almacenar información y comunicarse con otros Bounded Contexts.
+**Conexión de la Capa:** Representa los adaptadores de persistencia, Anti-Corruption Layers y mecanismos de publicación de eventos del contexto.
 
 #### C.1. Infrastructure Packages
 
 ![Class Diagram — Maintenance Infrastructure Packages](./assets/md-images-chapter4/maintenance-infrastructure-packages.png)
 
-**Descripción:** Muestra los paquetes de infraestructura y sus dependencias, incluyendo persistencia, integración y eventos.
+**Descripción:** Presenta la organización y las dependencias de los paquetes de persistencia, conversión e integración.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — Maintenance Infrastructure Persistence](./assets/md-images-chapter4/maintenance-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores utilizados para persistir incidentes, mantenimientos y actividades.
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers y converters utilizados para persistir incidentes, mantenimientos, actividades y notificaciones.
 
 #### C.3. Infrastructure ACL
 
 ![Class Diagram — Maintenance Infrastructure ACL](./assets/md-images-chapter4/maintenance-infrastructure-acl.png)
 
-**Descripción:** Presenta los adaptadores ACL responsables de integrar Maintenance con los servicios de otros Bounded Contexts.
+**Descripción:** Detalla los adaptadores que integran Maintenance con Inventory, Rentals y Subscriptions mediante contratos publicados.
 
 #### C.4. Infrastructure Events
 
@@ -3569,25 +3575,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores, manejo de errores y eventos del contexto.
 
-**Conexión de la Capa:** Interfaces expone las funcionalidades de Maintenance y delega la ejecución de los casos de uso a Application.
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y eventos publicados del contexto.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — Maintenance Interfaces Packages](./assets/md-images-chapter4/maintenance-interfaces-packages.png)
 
-**Descripción:** Muestra la organización de los paquetes de Interfaces y las dependencias entre los componentes REST y de integración.
+**Descripción:** Presenta la organización y las dependencias de los paquetes REST, seguridad, recursos, transformadores y servicios de aplicación.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — Maintenance Interfaces REST](./assets/md-images-chapter4/maintenance-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores, recursos y transformadores que permiten registrar, consultar y actualizar incidentes y mantenimientos.
+**Descripción:** Detalla los contratos HTTP utilizados para gestionar incidentes, mantenimientos, historial de maquinaria y notificaciones.
 
 #### D.3. Interfaces Events
 
 ![Class Diagram — Maintenance Interfaces Events](./assets/md-images-chapter4/maintenance-interfaces-events.png)
 
-**Descripción:** Presenta los eventos expuestos por el contexto para comunicar cambios relevantes a otros componentes de la plataforma.
+**Descripción:** Detalla la transformación de acontecimientos de dominio en eventos de integración y la generación transaccional de notificaciones internas.
 
 ## Subscription
 
