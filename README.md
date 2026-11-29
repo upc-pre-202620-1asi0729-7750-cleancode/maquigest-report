@@ -5521,7 +5521,11 @@ A continuación, se presenta la tabla resumen del Sprint Planning 4:
 | Sprint 3 Review Summary | Durante el Sprint 3 se consolidó la arquitectura backend, la documentación OpenAPI, el despliegue en Render y la integración de los bounded contexts principales. Además, se evidenció una primera versión operativa de los servicios RESTful y una Web Application conectada con los flujos centrales del producto. |
 | Sprint 3 Retrospective Summary | El equipo identificó como fortaleza la integración progresiva entre frontend, backend y documentación técnica. Como oportunidad de mejora, se reconoció la necesidad de reforzar la trazabilidad del Sprint Backlog, normalizar los estados de tareas, completar evidencias de despliegue y cerrar la consistencia entre landing page, Web Application y API pública. |
 | **Sprint Goal & User Stories** | |
-| Sprint 4 Goal | **Nuestro enfoque está en** ofrecer una experiencia más completa y confiable para los potenciales clientes y usuarios actuales de nuestro producto, permitiéndoles comprender el valor del producto, explorar las soluciones disponibles, solicitar una demostración, gestionar su plan, recuperar el acceso a su cuenta y monitorear información clave sobre sus sedes conectadas.<br><br>**Creemos que esto proporcionará** una mayor confianza, claridad y autonomía a usuarios residenciales, profesionales de infraestructura y responsables de toma de decisiones interesados en prevenir incidentes por fugas de agua y gas. Este Sprint introduce valor de negocio al hacer que nuestro producto sea más fácil de evaluar, más fácil de adoptar y más útil para usuarios que necesitan visibilidad sobre sus espacios monitoreados y sus opciones de servicio.<br><br>**Esto se confirmará cuando** Esto se confirmará cuando los visitantes puedan revisar la información pública del producto, comprender los planes y soluciones disponibles, solicitar una demostración, y cuando los usuarios registrados puedan recuperar el acceso a su cuenta, cambiar de plan, filtrar información por sede y visualizar un resumen general de su entorno monitoreado.|
+| Sprint 4 Goal | **Nuestro enfoque está en** ofrecer una experiencia más completa y confiable a las empresas de alquiler de maquinaria y construcción que utilizan MaquiGest, mejorando el acceso a la información del producto, la presentación de sus funcionalidades y la gestión de sus operaciones. Para ello, se priorizan las mejoras de la Web Application, la consulta y administración de información relacionada con la maquinaria, la gestión de alquileres y mantenimiento, la recuperación de acceso a las cuentas y la administración de los planes disponibles.
+
+**Creemos que esto proporcionará** mayor claridad, organización y facilidad de uso a las empresas y usuarios que necesitan administrar sus equipos y operaciones de alquiler. Este Sprint busca fortalecer la confianza en MaquiGest, facilitar la comprensión de sus funcionalidades y mejorar la experiencia de los usuarios al gestionar información relevante para sus actividades.
+
+**Esto se confirmará cuando** los visitantes puedan consultar la información pública del producto y conocer sus funcionalidades y planes disponibles, y cuando los usuarios registrados puedan acceder a sus cuentas, recuperar sus credenciales y utilizar las funcionalidades implementadas para consultar y gestionar la información de maquinaria, alquileres y mantenimiento, de acuerdo con los módulos disponibles en la plataforma.|
 | Sprint 4 Velocity | 86 Story Points completados en `develop` al corte documentado del Sprint 4, con 8 Story Points en progreso. Esta cifra representa el avance observado; la capacidad estimada inicialmente para el Sprint no consta por separado en el registro disponible. |
 | Sum of Story Points | 94 Story Points registrados para el Sprint 4. |
 
@@ -6316,7 +6320,7 @@ El video About-the-Product presenta de manera clara y dinámica la propuesta de 
 
 **Video About-the-Product:** [Ver video About-the-Product](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQBughACCTT3TKceHs9kcIpFAenxCJlYrLbrMUlsc3tr8lU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=bde0Am)
 
-# Conclusiones
+# Conclusiones 
 
 ## Conclusiones y recomendaciones
 
