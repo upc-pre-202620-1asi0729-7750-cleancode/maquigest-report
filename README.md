@@ -3198,6 +3198,8 @@ El contenedor backend está organizado alrededor de seis bounded contexts de neg
 
 La Single Page Application desarrollada con Angular aparece fuera del límite del backend debido a que actúa como cliente de los servicios REST expuestos por la aplicación. De igual manera, la base de datos MySQL se representa fuera del límite de componentes del backend como el contenedor encargado de la persistencia de la información.
 
+El diagrama presenta la arquitectura general del backend de MaquiGest, organizada en seis Bounded Contexts y un módulo transversal Shared. Representa las dependencias entre contextos, la persistencia en MySQL, las notificaciones distribuidas y las integraciones externas con SendGrid, Google Maps y Stripe.
+
 <p align="center">
   <img src="./assets/plantuml/chapter-4/c4/component/backend/maquigest-backend-general-component-diagram.png"
        alt="MaquiGest Backend General Components Diagram"
@@ -3207,6 +3209,8 @@ La Single Page Application desarrollada con Angular aparece fuera del límite de
 #### Inventory Backend Component Diagram
 
 El bounded context Inventory del backend administra la maquinaria, categorías, tarifas, estado operativo y disponibilidad.
+
+El diagrama representa los componentes responsables de la gestión de maquinaria, categorías, tarifas y disponibilidad. Incorpora la generación, consulta y persistencia de notificaciones relacionadas con la creación de equipos y los cambios en su estado operativo.
 
 La Interfaces Layer expone los endpoints REST correspondientes a la gestión del inventario. La Application Layer coordina el registro y actualización de maquinaria, consultas de disponibilidad, gestión de tarifas y demás operaciones relacionadas con el inventario.
 
@@ -3224,6 +3228,8 @@ Rentals utiliza Inventory para validar la disponibilidad de la maquinaria, mient
 
 El bounded context Rentals del backend administra el ciclo completo de alquiler, incluyendo solicitudes, reservas, contratos, entregas, alquileres activos y devoluciones.
 
+El diagrama representa los componentes encargados de gestionar solicitudes de alquiler, entregas y devoluciones. Incluye la generación de notificaciones, el envío de correos transaccionales, la integración con Google Maps y los contratos de comunicación con otros Bounded Contexts.
+
 La Interfaces Layer expone las operaciones REST requeridas por el frontend. La Application Layer coordina los diferentes flujos del alquiler, mientras que la Domain Layer contiene los agregados, entidades, value objects y reglas de negocio correspondientes.
 
 La Infrastructure Layer proporciona las implementaciones necesarias para la persistencia. Rentals colabora con Inventory para verificar la disponibilidad de la maquinaria y con Profiles para obtener la información de las empresas y participantes involucrados en las operaciones de alquiler.
@@ -3237,6 +3243,8 @@ La Infrastructure Layer proporciona las implementaciones necesarias para la pers
 #### Maintenance Backend Component Diagram
 
 El bounded context Maintenance del backend administra las programaciones de mantenimiento, inspecciones, incidencias, registros de mantenimiento e historial de mantenimiento de la maquinaria.
+
+El diagrama presenta los componentes responsables de gestionar incidentes, registros y actividades de mantenimiento. Incorpora la generación de notificaciones asociadas a estos acontecimientos y las integraciones con Inventory, Rentals y Subscriptions mediante Anti-Corruption Layers.
 
 La Interfaces Layer expone los endpoints REST relacionados con estas operaciones. La Application Layer coordina los casos de uso asociados con programación de mantenimiento, inspecciones, registro de incidencias y actualización de mantenimientos.
 
@@ -3254,6 +3262,8 @@ Maintenance colabora con Inventory para actualizar el estado y disponibilidad de
 
 El bounded context Subscriptions del backend administra los planes de suscripción, suscripciones activas, cambios de plan, estado de facturación y operaciones relacionadas con pagos.
 
+El diagrama representa los componentes encargados de gestionar planes, suscripciones y permisos asociados. Incluye la integración con Stripe para el procesamiento del checkout y la generación de notificaciones relacionadas con la activación y cancelación de suscripciones.
+
 La Interfaces Layer expone los endpoints REST necesarios para la gestión de suscripciones. La Application Layer coordina la selección de planes, activación de suscripciones, cambios de plan, estado de facturación y operaciones relacionadas con pagos.
 
 La Domain Layer contiene los conceptos y reglas de negocio correspondientes a las suscripciones, mientras que la Infrastructure Layer proporciona los mecanismos de persistencia necesarios.
@@ -3270,6 +3280,8 @@ Este bounded context utiliza IAM para identificar la cuenta autenticada y Profil
 
 El bounded context IAM del backend administra la autenticación, autorización, credenciales, usuarios, roles y control de acceso.
 
+El diagrama presenta los componentes responsables de la gestión de identidades, autenticación, autorización y seguridad de las cuentas. Incorpora la verificación de correo electrónico, la recuperación de contraseña y las notificaciones de cuenta, manteniendo los mecanismos de seguridad basados en JWT y BCrypt.
+
 La Interfaces Layer expone los endpoints REST relacionados con autenticación, registro y administración de cuentas. La Application Layer coordina los casos de uso correspondientes y delega las decisiones de negocio a la Domain Layer. Por su parte, la Infrastructure Layer proporciona los mecanismos de persistencia y adaptadores técnicos necesarios.
 
 Las capacidades relacionadas con seguridad son proporcionadas mediante mecanismos como Spring Security, codificación de contraseñas y autenticación basada en tokens. Además, este contexto puede comunicarse con el servicio externo de correo transaccional para soportar operaciones como recuperación de contraseña y notificaciones relacionadas con la cuenta.
@@ -3283,6 +3295,8 @@ Las capacidades relacionadas con seguridad son proporcionadas mediante mecanismo
 #### Profiles Backend Component Diagram
 
 El bounded context Profiles del backend administra la información correspondiente a usuarios, empresas, proveedores y clientes.
+
+El diagrama representa los componentes encargados de gestionar los perfiles empresariales, sus datos de contacto y direcciones. Incluye la integración con IAM, la reconciliación de perfiles y la generación de notificaciones ante su creación y actualización.
 
 La Interfaces Layer expone los endpoints REST relacionados con perfiles. La Application Layer coordina operaciones de registro, actualización de perfiles, gestión de información empresarial y consultas.
 
@@ -3311,13 +3325,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Representa el dominio de Inventory mediante el agregado `Equipment`, sus entidades, Value Objects, eventos y contratos de repositorio.
 
-**Conexión de la Capa:** Domain concentra las reglas de negocio relacionadas con los equipos y su disponibilidad, manteniéndose independiente de las tecnologías de persistencia.
+**Conexión de la Capa:** Representa los agregados Equipment y Notification, las entidades, Value Objects, eventos y contratos de repositorio que definen las reglas de negocio de Inventory.
 
 #### A.1. Equipment Aggregate
 
 ![Class Diagram — Inventory Domain Equipment Aggregate](./assets/md-images-chapter4/inventory-domain-equipment-agreggate.png)
 
-**Descripción:** Detalla `Equipment` como Aggregate Root, sus atributos, operaciones, Value Objects, estados y reglas de disponibilidad.
+**Descripción:** Detalla el agregado Equipment, sus Value Objects, estados operativos, reglas de disponibilidad y acontecimientos de creación y cambio de estado.
+
+#### A.2. Notification Aggregate
+
+![Class Diagram — Inventory Domain Notification Aggregate](./assets/md-images-chapter4/inventory-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, sus identificadores, tipos de acontecimientos, estados de lectura y restricciones de consistencia.
 
 ### B. Application Layer
 
@@ -3325,7 +3345,7 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los servicios de comandos y consultas que coordinan la gestión de equipos, categorías y disponibilidad.
 
-**Conexión de la Capa:** Application implementa los casos de uso mediante los contratos de Domain, separando las operaciones de lectura y escritura.
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, los contratos publicados y los event handlers responsables de coordinar las operaciones de inventario y notificaciones.
 
 ### C. Infrastructure Layer
 
@@ -3333,19 +3353,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los principales componentes de persistencia, adaptadores e integración utilizados por Inventory.
 
-**Conexión de la Capa:** Infrastructure implementa los contratos definidos por las capas internas y proporciona acceso a la base de datos.
+**Conexión de la Capa:** Representa los adaptadores, entidades JPA, repositorios, assemblers y converters utilizados para persistir equipos, categorías y notificaciones.
 
 #### C.1. Infrastructure Packages
 
 ![Class Diagram — Inventory Infrastructure Packages](./assets/md-images-chapter4/inventory-infrastructure-packages.png)
 
-**Descripción:** Muestra la organización de los paquetes de infraestructura y las dependencias entre sus componentes.
+**Descripción:** Presenta la organización de los paquetes de persistencia y sus dependencias con los contratos y modelos de las capas internas.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — Inventory Infrastructure Persistence](./assets/md-images-chapter4/inventory-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores responsables de la persistencia de equipos y disponibilidad.
+**Descripción:** Detalla el almacenamiento de equipos, disponibilidad, categorías y notificaciones, manteniendo la separación entre los modelos de dominio y persistencia.
 
 ### D. Interfaces Layer
 
@@ -3353,19 +3373,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y contratos de integración del contexto.
 
-**Conexión de la Capa:** Interfaces procesa solicitudes externas y delega las operaciones correspondientes a los servicios de Application.
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y contratos publicados de Inventory.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — Inventory Interfaces Packages](./assets/md-images-chapter4/inventory-interfaces-packages.png)
 
-**Descripción:** Representa la estructura de paquetes de Interfaces y las dependencias entre REST, recursos, transformadores e integración.
+**Descripción:** Presenta las dependencias entre los paquetes REST, recursos, transformadores, seguridad y servicios de aplicación.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — Inventory Interfaces REST](./assets/md-images-chapter4/inventory-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores REST, los modelos de entrada y salida y los transformadores utilizados en las operaciones HTTP.
+**Descripción:** Detalla los recursos y operaciones HTTP utilizados para administrar maquinaria, consultar disponibilidad y gestionar las notificaciones del usuario autenticado.
 
 #### D.3. Interfaces ACL
 
@@ -3381,13 +3401,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Representa los agregados `RentalRequest` y `Rental`, las entidades `Delivery` y `EquipmentReturn`, sus Value Objects, eventos y repositorios.
 
-**Conexión de la Capa:** Domain establece las reglas de negocio del ciclo de alquiler, desde la solicitud hasta su finalización.
+**Conexión de la Capa:** Representa los agregados RentalRequest, Rental y Notification, sus entidades, Value Objects, eventos y contratos de persistencia.
 
 #### A.1. Rental Aggregate
 
 ![Class Diagram — Rentals Domain Rental Aggregate](./assets/md-images-chapter4/rentals-domain-rental-agreggate.png)
 
-**Descripción:** Detalla el agregado `Rental`, su periodo, participantes, estados y referencias a los registros de entrega y devolución.
+**Descripción:** Detalla el agregado Rental, sus identificadores, periodo, estados operativos y eventos asociados a la entrega y devolución de maquinaria.
+
+#### A.2. RentalRequest Aggregate
+
+![Class Diagram — Rentals Domain RentalRequest Aggregate](./assets/md-images-chapter4/rentals-domain-rental-request-agreggate.png)
+
+**Descripción:** Representa las solicitudes de alquiler, sus Value Objects, restricciones de disponibilidad, transiciones de estado y eventos de creación, aprobación y rechazo.
+
+#### A.3. Notification Aggregate
+
+![Class Diagram — Rentals Domain Notification Aggregate](./assets/md-images-chapter4/rentals-domain-notification-aggregate.png)
+
+**Descripción:** Detalla el agregado Notification, sus identificadores, tipos de acontecimientos, estados de lectura y reglas de envío de correo transaccional.
 
 ### B. Application Layer
 
@@ -3395,7 +3427,7 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Representa los servicios y ejecutores transaccionales que coordinan solicitudes, alquileres, entregas y devoluciones.
 
-**Conexión de la Capa:** Application ejecuta los casos de uso mediante los contratos de Domain y los puertos de integración con otros contextos.
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, ejecutores transaccionales, puertos y event handlers responsables del ciclo de alquiler, las notificaciones y la consulta geográfica.
 
 ### C. Infrastructure Layer
 
@@ -3403,19 +3435,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los componentes de persistencia JPA, adaptadores ACL y mecanismos de publicación de eventos.
 
-**Conexión de la Capa:** Infrastructure implementa los repositorios y puertos requeridos por Application, manteniendo desacoplado el dominio.
+**Conexión de la Capa:** Representa los adaptadores de persistencia, las Anti-Corruption Layers y los mecanismos de integración con IAM, Inventory, Subscriptions y Google Maps.
 
 #### C.1. Infrastructure Packages
 
 ![Class Diagram — Rentals Infrastructure Packages](./assets/md-images-chapter4/rentals-infrastructure-packages.png)
 
-**Descripción:** Representa la organización de los paquetes de persistencia, integración y eventos, junto con sus dependencias principales.
+**Descripción:** Presenta la organización de los paquetes de persistencia, integración, conversión y geocodificación, junto con sus dependencias hacia los contratos internos.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — Rentals Infrastructure Persistence](./assets/md-images-chapter4/rentals-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores utilizados para almacenar solicitudes, alquileres, entregas y devoluciones.
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers y converters utilizados para persistir solicitudes, alquileres, entregas, devoluciones y notificaciones.
 
 ### D. Interfaces Layer
 
@@ -3423,25 +3455,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores, contratos de integración y componentes de autorización del contexto.
 
-**Conexión de la Capa:** Interfaces transforma las solicitudes HTTP en operaciones de Application y expone las funcionalidades de alquiler.
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y contratos publicados del contexto Rentals.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — Rentals Interfaces Packages](./assets/md-images-chapter4/rentals-interfaces-packages.png)
 
-**Descripción:** Muestra la distribución de los paquetes de Interfaces y sus dependencias relacionadas con REST, recursos, integración y autorización.
+**Descripción:** Presenta la organización y las dependencias de los paquetes REST, seguridad, recursos, transformadores y servicios de aplicación.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — Rentals Interfaces REST](./assets/md-images-chapter4/rentals-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores REST, recursos y transformadores utilizados en la gestión HTTP de solicitudes, alquileres, entregas y devoluciones.
+**Descripción:** Detalla los contratos HTTP utilizados para gestionar el ciclo de alquiler, consultar notificaciones y obtener ubicaciones geográficas.
 
 #### D.3. Interfaces Security
 
 ![Class Diagram — Rentals Interfaces Security](./assets/md-images-chapter4/rentals-interfaces-security.png)
 
-**Descripción:** Representa la política `RentalActorPolicy` y sus dependencias para identificar y validar los actores que participan en las operaciones de alquiler.
+**Descripción:** Representa la autorización de actores, los eventos de integración y los mecanismos transaccionales de generación de notificaciones y envío de correos electrónicos.
 
 ## Maintenance
 
@@ -3451,19 +3483,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Representa los agregados `Incident` y `Maintenance`, la entidad `MaintenanceActivity`, sus Value Objects, eventos y repositorios.
 
-**Conexión de la Capa:** Domain establece las reglas para registrar incidentes, gestionar mantenimientos y realizar el seguimiento de las actividades.
+**Conexión de la Capa:** Representa los agregados Incident, Maintenance y Notification, sus entidades, Value Objects, eventos y contratos de persistencia.
 
 #### A.1. Incident Aggregate
 
 ![Class Diagram — Maintenance Domain Incident Aggregate](./assets/md-images-chapter4/maintenance-domain-incident-agreggate.png)
 
-**Descripción:** Detalla el agregado `Incident`, sus atributos, estados, restricciones de alquiler, Value Objects e invariantes.
+**Descripción:** Detalla el modelo de dominio de los incidentes, sus restricciones de alquiler, estados, línea temporal y acontecimientos de notificación.
 
 #### A.2. Maintenance Aggregate
 
 ![Class Diagram — Maintenance Domain Maintenance Aggregate](./assets/md-images-chapter4/maintenance-domain-maintenance-agreggate.png)
 
-**Descripción:** Presenta el agregado `Maintenance`, sus estados, información del técnico, fechas y relación con las actividades de mantenimiento.
+**Descripción:** Representa el modelo de dominio del mantenimiento, sus estados, técnicos, Value Objects, costos conceptuales y eventos asociados.
+
+#### A.3. Notification Aggregate
+
+![Class Diagram — Maintenance Domain Notification Aggregate](./assets/md-images-chapter4/maintenance-domain-notification-aggregate.png)
+
+**Descripción:** Detalla las notificaciones de incidentes y mantenimiento, sus identificadores, tipos, estados de lectura y mecanismos de deduplicación.
 
 ### B. Application Layer
 
@@ -3471,19 +3509,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los servicios, ejecutores transaccionales y puertos que coordinan las operaciones de incidentes y mantenimientos.
 
-**Conexión de la Capa:** Application organiza los casos de uso mediante Domain y los contratos de integración con Inventory, Rentals y Subscriptions.
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, ejecutores transaccionales, puertos y event handlers del contexto Maintenance.
 
 #### B.1. Application Commands
 
 ![Class Diagram — Maintenance Application Commands](./assets/md-images-chapter4/maintenance-application-commands.png)
 
-**Descripción:** Detalla los comandos y servicios responsables de ejecutar operaciones que modifican el estado de incidentes y mantenimientos.
+**Descripción:** Representa los comandos y servicios responsables de gestionar incidentes, mantenimientos, reactivaciones y notificaciones.
 
 #### B.2. Application Queries
 
 ![Class Diagram — Maintenance Application Queries](./assets/md-images-chapter4/maintenance-application-queries.png)
 
-**Descripción:** Presenta las consultas, servicios de lectura y modelos de respuesta utilizados para recuperar información de mantenimiento.
+**Descripción:** Detalla los servicios de consulta de incidentes, mantenimientos, actividades, historial de maquinaria y notificaciones.
 
 ### C. Infrastructure Layer
 
@@ -3491,25 +3529,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Representa los componentes de persistencia, integración y publicación de eventos del contexto.
 
-**Conexión de la Capa:** Infrastructure implementa los contratos técnicos necesarios para almacenar información y comunicarse con otros Bounded Contexts.
+**Conexión de la Capa:** Representa los adaptadores de persistencia, Anti-Corruption Layers y mecanismos de publicación de eventos del contexto.
 
 #### C.1. Infrastructure Packages
 
 ![Class Diagram — Maintenance Infrastructure Packages](./assets/md-images-chapter4/maintenance-infrastructure-packages.png)
 
-**Descripción:** Muestra los paquetes de infraestructura y sus dependencias, incluyendo persistencia, integración y eventos.
+**Descripción:** Presenta la organización y las dependencias de los paquetes de persistencia, conversión e integración.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — Maintenance Infrastructure Persistence](./assets/md-images-chapter4/maintenance-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores utilizados para persistir incidentes, mantenimientos y actividades.
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers y converters utilizados para persistir incidentes, mantenimientos, actividades y notificaciones.
 
 #### C.3. Infrastructure ACL
 
 ![Class Diagram — Maintenance Infrastructure ACL](./assets/md-images-chapter4/maintenance-infrastructure-acl.png)
 
-**Descripción:** Presenta los adaptadores ACL responsables de integrar Maintenance con los servicios de otros Bounded Contexts.
+**Descripción:** Detalla los adaptadores que integran Maintenance con Inventory, Rentals y Subscriptions mediante contratos publicados.
 
 #### C.4. Infrastructure Events
 
@@ -3523,25 +3561,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores, manejo de errores y eventos del contexto.
 
-**Conexión de la Capa:** Interfaces expone las funcionalidades de Maintenance y delega la ejecución de los casos de uso a Application.
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y eventos publicados del contexto.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — Maintenance Interfaces Packages](./assets/md-images-chapter4/maintenance-interfaces-packages.png)
 
-**Descripción:** Muestra la organización de los paquetes de Interfaces y las dependencias entre los componentes REST y de integración.
+**Descripción:** Presenta la organización y las dependencias de los paquetes REST, seguridad, recursos, transformadores y servicios de aplicación.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — Maintenance Interfaces REST](./assets/md-images-chapter4/maintenance-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores, recursos y transformadores que permiten registrar, consultar y actualizar incidentes y mantenimientos.
+**Descripción:** Detalla los contratos HTTP utilizados para gestionar incidentes, mantenimientos, historial de maquinaria y notificaciones.
 
 #### D.3. Interfaces Events
 
 ![Class Diagram — Maintenance Interfaces Events](./assets/md-images-chapter4/maintenance-interfaces-events.png)
 
-**Descripción:** Presenta los eventos expuestos por el contexto para comunicar cambios relevantes a otros componentes de la plataforma.
+**Descripción:** Detalla la transformación de acontecimientos de dominio en eventos de integración y la generación transaccional de notificaciones internas.
 
 ## Subscription
 
@@ -3551,19 +3589,31 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Representa los agregados SubscriptionPlan y UserSubscription, junto con sus Value Objects, eventos y contratos de repositorio.
 
-**Conexión de la Capa:** Domain define las reglas del catálogo de planes y del ciclo de vida de las suscripciones.
+**Conexión de la Capa:** Representa los agregados SubscriptionPlan, UserSubscription, SubscriptionCheckout y Notification, sus Value Objects, enumeraciones, eventos de dominio y contratos de persistencia.
 
 #### A.1. SubscriptionPlan Aggregate
 
 ![Class Diagram — Subscription Domain SubscriptionPlan Aggregate](./assets/md-images-chapter4/subscription-domain-subscription-plan-agreggate.png)
 
-**Descripción:** Detalla el agregado `SubscriptionPlan`, su precio, ciclo de facturación, estado, beneficios y Value Objects asociados.
+**Descripción:** Detalla la estructura de los planes de suscripción, sus precios, ciclos de facturación, beneficios, estados y Value Objects asociados.
 
 #### A.2. UserSubscription Aggregate
 
 ![Class Diagram — Subscription Domain UserSubscription Aggregate](./assets/md-images-chapter4/subscription-domain-user-subscription-agreggate.png)
 
-**Descripción:** Presenta el agregado `UserSubscription`, su periodo, plan seleccionado, estado y operaciones de modificación o cancelación.
+**Descripción:** Representa el ciclo de vida de las suscripciones, sus periodos de vigencia, estados, reglas de dominio y eventos de activación y cancelación.
+
+#### A.3. SubscriptionCheckout Aggregate
+
+![Class Diagram — Subscription Domain SubscriptionCheckout Aggregate](./assets/md-images-chapter4/subscription-domain-checkout-aggregate.png)
+
+**Descripción:** Representa el agregado SubscriptionCheckout, encargado de gestionar las sesiones de pago mediante Stripe, incluyendo sus identificadores, importes, vencimientos, estados y reglas de confirmación de pagos.
+
+#### A.4. Notification Aggregate
+
+![Class Diagram — Subscription Domain Notification Aggregate](./assets/md-images-chapter4/subscription-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, encargado de gestionar las notificaciones asociadas a la activación y cancelación de suscripciones, incluyendo sus Value Objects, estados de lectura, reglas de dominio y mecanismos de deduplicación.
 
 ### B. Application Layer
 
@@ -3571,13 +3621,13 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los servicios de comandos y consultas, puertos de integración y modelos de lectura utilizados para gestionar suscripciones.
 
-**Conexión de la Capa:** Application coordina los casos de uso mediante Domain y utiliza los puertos necesarios para integrarse con IAM.
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, puertos, ejecutores transaccionales y event handlers utilizados para gestionar suscripciones, checkout y notificaciones.
 
 #### B.1. Application Packages
 
 ![Class Diagram — Subscription Application Packages](./assets/md-images-chapter4/subscription-application-packages.png)
 
-**Descripción:** Representa la distribución de los paquetes de comandos, consultas, servicios, puertos y modelos de lectura, junto con sus dependencias.
+**Descripción:** Representa la organización y las dependencias entre los paquetes de aplicación, servicios de comandos y consultas, puertos de integración y procesamiento de eventos.
 
 ### C. Infrastructure Layer
 
@@ -3585,19 +3635,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta la persistencia JPA, inicialización de planes y adaptadores de integración con IAM.
 
-**Conexión de la Capa:** Infrastructure implementa los contratos de persistencia y los puertos requeridos por las capas internas.
+**Conexión de la Capa:** Presenta los adaptadores de persistencia, mecanismos de publicación de eventos, inicialización de planes e integraciones con IAM y Stripe.
 
 #### C.1. Infrastructure Packages
 
 ![Class Diagram — Subscription Infrastructure Packages](./assets/md-images-chapter4/subscription-infrastructure-packages.png)
 
-**Descripción:** Muestra la organización de los paquetes de infraestructura y las dependencias entre persistencia, inicialización e integración.
+**Descripción:** Representa la organización y las dependencias entre los paquetes de persistencia, conversión de Value Objects, inicialización de datos e integración externa.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — Subscription Infrastructure Persistence](./assets/md-images-chapter4/subscription-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores utilizados para persistir planes y suscripciones.
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers, converters y adaptadores utilizados para persistir planes, suscripciones, checkout y notificaciones.
 
 ### D. Interfaces Layer
 
@@ -3605,19 +3655,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y contratos publicados por Subscriptions.
 
-**Conexión de la Capa:** Interfaces comunica las solicitudes externas con Application y permite exponer información de suscripciones a otros contextos.
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y contratos publicados por Subscriptions.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — Subscription Interfaces Packages](./assets/md-images-chapter4/subscription-interfaces-packages.png)
 
-**Descripción:** Representa la estructura de los paquetes de Interfaces y sus dependencias con los servicios de Application.
+**Descripción:** Presenta la organización y las dependencias entre los paquetes REST, seguridad, recursos, transformadores y servicios de aplicación.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — Subscription Interfaces REST](./assets/md-images-chapter4/subscription-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores REST, modelos de entrada y salida y transformadores utilizados en las operaciones de planes y suscripciones.
+**Descripción:** Detalla los contratos HTTP, recursos y mecanismos de autorización utilizados para consultar planes, gestionar suscripciones, procesar checkout y administrar notificaciones.
 
 ## IAM
 
@@ -3625,29 +3675,47 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 ![Class Diagram — IAM Domain](./assets/md-images-chapter4/iam-domain.png)
 
-**Explicación del Proceso:** Representa `User` como Aggregate Root, `Role` como entidad de catálogo y los Value Objects asociados a identidad, credenciales y estados.
+**Explicación del Proceso:** Representa los agregados User, EmailVerification, PasswordRecovery y Notification, la entidad Role, sus Value Objects, enumeraciones, eventos y contratos de persistencia.
 
-**Conexión de la Capa:** Domain define las reglas de identidad, usuarios y roles mediante un modelo independiente de las tecnologías de autenticación.
+**Conexión de la Capa:** Domain encapsula las reglas de identidad, usuarios, roles, verificación de correo electrónico, recuperación de contraseña y notificaciones, manteniendo su independencia respecto a las tecnologías de autenticación y persistencia.
 
 #### A.1. User Aggregate
 
 ![Class Diagram — IAM Domain User Aggregate](./assets/md-images-chapter4/iam-domain-user-aggregate.png)
 
-**Descripción:** Detalla el agregado `User`, sus credenciales, roles, estados, operaciones y Value Objects asociados.
+**Descripción:** Detalla el agregado User, sus credenciales, roles, estados, operaciones de verificación, actualización de contraseña y eventos de registro.
+
+#### A.2. EmailVerification Aggregate
+
+![Class Diagram — IAM Domain EmailVerification Aggregate](./assets/md-images-chapter4/iam-domain-email-verification-aggregate.png)
+
+**Descripción:** Representa el agregado EmailVerification, encargado de gestionar la verificación de correo electrónico mediante tokens, periodos de vigencia, reglas de reemisión y consumo único.
+
+#### A.3. PasswordRecovery Aggregate
+
+![Class Diagram — IAM Domain PasswordRecovery Aggregate](./assets/md-images-chapter4/iam-domain-password-recovery-aggregate.png)
+
+**Descripción:** Representa el agregado PasswordRecovery, encargado de gestionar la recuperación de contraseñas mediante tokens seguros, periodos de vigencia y reglas de validación y consumo.
+
+#### A.4. Notification Aggregate
+
+![Class Diagram — IAM Domain Notification Aggregate](./assets/md-images-chapter4/iam-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, encargado de gestionar las notificaciones de registro de cuentas, sus identificadores, estados de lectura, Value Objects y mecanismos de deduplicación.
 
 ### B. Application Layer
 
 ![Class Diagram — IAM Application](./assets/md-images-chapter4/iam-application.png)
 
-**Explicación del Proceso:** Presenta los servicios de registro, autenticación, gestión de usuarios y roles, junto con los puertos de aplicación.
+**Explicación del Proceso:** Presenta los servicios de comandos y consultas, puertos, ejecutores transaccionales y event handlers utilizados para gestionar identidad, autenticación, verificación, recuperación de contraseña y notificaciones.
 
-**Conexión de la Capa:** Application coordina las reglas de Domain y utiliza contratos para acceder a los mecanismos de autenticación e identidad.
+**Conexión de la Capa:** Application coordina los casos de uso de identidad y acceso mediante servicios de comandos y consultas, ejecutores transaccionales, eventos y contratos de integración.
 
 ### C. Infrastructure Layer
 
 ![Class Diagram — IAM Infrastructure](./assets/md-images-chapter4/iam-infrastructure.png)
 
-**Explicación del Proceso:** Presenta los componentes técnicos de autenticación, persistencia JPA y adaptación de repositorios.
+**Conexión de la Capa:** Infrastructure implementa los mecanismos de autenticación, codificación de contraseñas, generación de tokens, persistencia de información y comunicación con el servicio de correo electrónico.
 
 **Conexión de la Capa:** Infrastructure implementa los mecanismos necesarios para autenticar usuarios y persistir información de identidad.
 
@@ -3655,19 +3723,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 ![Class Diagram — IAM Infrastructure Packages](./assets/md-images-chapter4/iam-infrastructure-packages.png)
 
-**Descripción:** Representa la organización de los paquetes de infraestructura y sus dependencias relacionadas con autenticación y persistencia.
+**Descripción:** Representa la organización y las dependencias de los paquetes de autenticación, persistencia, conversión de Value Objects e integración externa.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — IAM Infrastructure Persistence](./assets/md-images-chapter4/iam-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores utilizados para persistir usuarios y roles.
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers, converters y adaptadores utilizados para persistir usuarios, roles, verificaciones, recuperaciones y notificaciones.
 
 #### C.3. Infrastructure Authentication
 
 ![Class Diagram — IAM Infrastructure Authentication](./assets/md-images-chapter4/iam-infrastructure-authentication.png)
 
-**Descripción:** Presenta los componentes de Spring Security, JWT y BCrypt utilizados para la autenticación y gestión segura de credenciales.
+**Descripción:** Presenta los componentes de Spring Security, JWT y BCrypt utilizados para autenticar usuarios, validar credenciales y controlar el acceso según el estado de las cuentas.
 
 ### D. Interfaces Layer
 
@@ -3675,25 +3743,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y contratos de integración publicados por IAM.
 
-**Conexión de la Capa:** Interfaces expone las funcionalidades de identidad y autenticación, manteniendo encapsulado el modelo interno del contexto.
+**Conexión de la Capa:** Interfaces expone las funcionalidades de identidad y acceso mediante controladores REST y contratos publicados, manteniendo encapsulado el modelo interno del Bounded Context.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — IAM Interfaces Packages](./assets/md-images-chapter4/iam-interfaces-packages.png)
 
-**Descripción:** Muestra la organización de los paquetes de Interfaces y sus dependencias relacionadas con REST e integración entre contextos.
+**Descripción:** Representa la organización y las dependencias de los paquetes REST, recursos, transformadores, servicios de aplicación y contratos de integración.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — IAM Interfaces REST](./assets/md-images-chapter4/iam-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores REST, recursos y transformadores utilizados en los procesos de registro, autenticación y consulta de usuarios.
+**Descripción:** Detalla los contratos HTTP utilizados para el registro, autenticación, consulta de identidad, verificación de correo, recuperación de contraseña y gestión de notificaciones.
 
 #### D.3. Interfaces ACL
 
 ![Class Diagram — IAM Interfaces ACL](./assets/md-images-chapter4/iam-interfaces-acl.png)
 
-**Descripción:** Presenta los contratos publicados por IAM para proporcionar información de identidad a otros Bounded Contexts.
+**Descripción:** Presenta los contratos publicados por IAM para proporcionar información de identidad, directorio empresarial y elegibilidad de suscriptores a otros Bounded Contexts.
 
 ## Profiles
 
@@ -3701,75 +3769,81 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 ![Class Diagram — Profiles Domain](./assets/md-images-chapter4/profiles-domain.png)
 
-**Explicación del Proceso:** Representa `CompanyProfile` como Aggregate Root, junto con sus Value Objects, eventos y contrato de repositorio.
+**Explicación del Proceso:** Representa los agregados CompanyProfile y Notification, sus Value Objects, enumeraciones, eventos de dominio y contratos de persistencia.
 
-**Conexión de la Capa:** Domain concentra las reglas relacionadas con la información empresarial y mantiene el modelo desacoplado de la persistencia.
+**Conexión de la Capa:** Domain encapsula las reglas de negocio relacionadas con la identidad empresarial, información de contacto, ubicación geográfica y gestión de notificaciones, manteniendo su independencia respecto a la persistencia y los mecanismos de integración.
 
 #### A.1. CompanyProfile Aggregate
 
 ![Class Diagram — Profiles Domain CompanyProfile Aggregate](./assets/md-images-chapter4/profiles-domain-company-profile-aggregate.png)
 
-**Descripción:** Detalla el agregado `CompanyProfile`, sus atributos de identidad empresarial, contacto, dirección y Value Objects asociados.
+**Descripción:** Detalla el agregado CompanyProfile, sus atributos de identidad empresarial, información de contacto, ubicación geográfica, Value Objects y eventos asociados a la creación y actualización de perfiles.
+
+#### A.2. Notification Aggregate
+
+![Class Diagram — Profiles Domain Notification Aggregate](./assets/md-images-chapter4/profiles-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, encargado de gestionar las notificaciones de creación y actualización de perfiles empresariales, incluyendo sus identificadores, estados de lectura, Value Objects y mecanismos de deduplicación.
 
 ### B. Application Layer
 
 ![Class Diagram — Profiles Application](./assets/md-images-chapter4/profiles-application.png)
 
-**Explicación del Proceso:** Presenta los servicios de comandos y consultas que coordinan la creación, actualización y recuperación de perfiles empresariales.
+**Explicación del Proceso:** Presenta los servicios de comandos y consultas, ejecutores transaccionales, puertos de integración y event handlers que coordinan la creación, actualización, consulta y aprovisionamiento de perfiles empresariales, así como la gestión de notificaciones.
 
-**Conexión de la Capa:** Application gestiona los casos de uso de Profiles y utiliza contratos de integración con IAM.
+**Conexión de la Capa:** Application coordina los casos de uso de Profiles mediante los contratos del dominio y los puertos de integración con IAM, gestionando las operaciones transaccionales y el procesamiento de eventos.
 
 ### C. Infrastructure Layer
 
 ![Class Diagram — Profiles Infrastructure](./assets/md-images-chapter4/profiles-infrastructure.png)
 
-**Explicación del Proceso:** Presenta los componentes de persistencia JPA, integración con IAM, reconciliación de perfiles y publicación de eventos.
+**Explicación del Proceso:** Presenta los adaptadores de persistencia JPA, assemblers, converters, mecanismos de publicación de eventos, integración con IAM y reconciliación automática de perfiles empresariales.
 
-**Conexión de la Capa:** Infrastructure implementa los contratos técnicos que permiten almacenar perfiles y comunicarse con otros contextos.
+**Conexión de la Capa:** Infrastructure implementa los contratos de persistencia e integración, proporcionando acceso a la base de datos y comunicación con otros Bounded Contexts, sin acoplar las reglas del dominio a las tecnologías utilizadas.
 
 #### C.1. Infrastructure Packages
 
 ![Class Diagram — Profiles Infrastructure Packages](./assets/md-images-chapter4/profiles-infrastructure-packages.png)
 
-**Descripción:** Muestra la organización de los paquetes de persistencia e integración y sus dependencias principales.
+**Descripción:** Representa la organización y las dependencias de los paquetes de persistencia, adaptación de repositorios, conversión de Value Objects, reconciliación de perfiles e integración con IAM.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — Profiles Infrastructure Persistence](./assets/md-images-chapter4/profiles-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores utilizados para almacenar información de perfiles empresariales.
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers, embeddables, converters y adaptadores utilizados para almacenar perfiles empresariales y notificaciones, manteniendo la separación entre el modelo de dominio y el modelo de persistencia.
 
 #### C.3. Infrastructure Integration
 
 ![Class Diagram — Profiles Infrastructure Integration](./assets/md-images-chapter4/profiles-infrastructure-integration.png)
 
-**Descripción:** Presenta los adaptadores y componentes responsables de sincronizar información de identidad y perfiles mediante integración con IAM.
+**Descripción:** Presenta los adaptadores y componentes responsables de obtener información de identidad empresarial mediante los contratos publicados por IAM, aprovisionar perfiles y publicar eventos de integración.
 
 ### D. Interfaces Layer
 
 ![Class Diagram — Profiles Interfaces](./assets/md-images-chapter4/profiles-interfaces.png)
 
-**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y componentes de integración del contexto.
+**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores, políticas de autorización y eventos de integración utilizados para gestionar perfiles empresariales y notificaciones.
 
-**Conexión de la Capa:** Interfaces recibe solicitudes relacionadas con perfiles empresariales y delega su procesamiento a Application.
+**Conexión de la Capa:** Interfaces comunica las solicitudes externas con los servicios de aplicación mediante contratos HTTP, mecanismos de transformación y políticas de autorización que garantizan el acceso correspondiente a los perfiles y notificaciones.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — Profiles Interfaces Packages](./assets/md-images-chapter4/profiles-interfaces-package.png)
 
-**Descripción:** Representa la estructura de los paquetes de Interfaces y las relaciones entre componentes REST y eventos.
+**Descripción:** Representa la organización y las dependencias entre los paquetes REST, recursos, transformadores, seguridad, servicios de aplicación y eventos de integración.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — Profiles Interfaces REST](./assets/md-images-chapter4/profiles-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores, recursos y transformadores utilizados para crear, consultar y actualizar perfiles empresariales.
+**Descripción:** Detalla los controladores, contratos HTTP, recursos y transformadores utilizados para crear, consultar y actualizar perfiles empresariales, así como consultar y marcar notificaciones como leídas.
 
 #### D.3. Interfaces Events
 
 ![Class Diagram — Profiles Interfaces Events](./assets/md-images-chapter4/profiles-interfaces-events.png)
 
-**Descripción:** Presenta los eventos expuestos por Profiles para comunicar cambios relevantes en la información empresarial.
+**Descripción:** Presenta los eventos de creación y actualización de perfiles empresariales, los event handlers responsables de generar notificaciones internas y los mecanismos de publicación de eventos de integración posteriores a la confirmación de las transacciones.
 
 ## 4.8. Database Design
 
