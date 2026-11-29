@@ -55,16 +55,10 @@ Proyecto<br>
 <span style="display:inline-block; width:300px; text-align:left;">Montalvo Vasquez, Bruno Rodrigo</span>
 <br>
 
-<span style="display:inline-block; width:120px; text-align:left;">U202410211</span>
-<span style="display:inline-block; width:300px; text-align:left;">Manosalva Tovar, Miroslav</span>
-<br>
-
 <span style="display:inline-block; width:120px; text-align:left;">U202321613</span>
 <span style="display:inline-block; width:300px; text-align:left;">Paredes Chavez, Carlos Augusto</span>
 <br>
 
-<span style="display:inline-block; width:120px; text-align:left;">U202219829</span>
-<span style="display:inline-block; width:300px; text-align:left;">Daga Chávez, Joaquin Leonardo</span>
 
 <br>
 
@@ -5595,7 +5589,7 @@ A continuación, se presenta la tabla resumen del Sprint Planning 4:
 | Sprint 3 Review Summary | Durante el Sprint 3 se consolidó la arquitectura backend, la documentación OpenAPI, el despliegue en Render y la integración de los bounded contexts principales. Además, se evidenció una primera versión operativa de los servicios RESTful y una Web Application conectada con los flujos centrales del producto. |
 | Sprint 3 Retrospective Summary | El equipo identificó como fortaleza la integración progresiva entre frontend, backend y documentación técnica. Como oportunidad de mejora, se reconoció la necesidad de reforzar la trazabilidad del Sprint Backlog, normalizar los estados de tareas, completar evidencias de despliegue y cerrar la consistencia entre landing page, Web Application y API pública. |
 | **Sprint Goal & User Stories** | |
-| Sprint 4 Goal | **Nuestro enfoque está en** ofrecer una experiencia más completa y confiable para los potenciales clientes y usuarios actuales de nuestro producto, permitiéndoles comprender el valor del producto, explorar las soluciones disponibles, solicitar una demostración, gestionar su plan, recuperar el acceso a su cuenta y monitorear información clave sobre sus sedes conectadas.<br><br>**Creemos que esto proporcionará** una mayor confianza, claridad y autonomía a usuarios residenciales, profesionales de infraestructura y responsables de toma de decisiones interesados en prevenir incidentes por fugas de agua y gas. Este Sprint introduce valor de negocio al hacer que nuestro producto sea más fácil de evaluar, más fácil de adoptar y más útil para usuarios que necesitan visibilidad sobre sus espacios monitoreados y sus opciones de servicio.<br><br>**Esto se confirmará cuando** Esto se confirmará cuando los visitantes puedan revisar la información pública del producto, comprender los planes y soluciones disponibles, solicitar una demostración, y cuando los usuarios registrados puedan recuperar el acceso a su cuenta, cambiar de plan, filtrar información por sede y visualizar un resumen general de su entorno monitoreado.|
+| Sprint 4 Goal | **Nuestro enfoque está en** ofrecer una experiencia más completa y confiable a las empresas de alquiler de maquinaria y construcción que utilizan MaquiGest, mejorando el acceso a la información del producto, la presentación de sus funcionalidades y la gestión de sus operaciones. Para ello, se priorizan las mejoras de la Web Application, la consulta y administración de información relacionada con la maquinaria, la gestión de alquileres y mantenimiento, la recuperación de acceso a las cuentas y la administración de los planes disponibles. **Creemos que esto proporcionará** mayor claridad, organización y facilidad de uso a las empresas y usuarios que necesitan administrar sus equipos y operaciones de alquiler. Este Sprint busca fortalecer la confianza en MaquiGest, facilitar la comprensión de sus funcionalidades y mejorar la experiencia de los usuarios al gestionar información relevante para sus actividades.**Esto se confirmará cuando** los visitantes puedan consultar la información pública del producto y conocer sus funcionalidades y planes disponibles, y cuando los usuarios registrados puedan acceder a sus cuentas, recuperar sus credenciales y utilizar las funcionalidades implementadas para consultar y gestionar la información de maquinaria, alquileres y mantenimiento, de acuerdo con los módulos disponibles en la plataforma.|
 | Sprint 4 Velocity | 86 Story Points completados en `develop` al corte documentado del Sprint 4, con 8 Story Points en progreso. Esta cifra representa el avance observado; la capacidad estimada inicialmente para el Sprint no consta por separado en el registro disponible. |
 | Sum of Story Points | 94 Story Points registrados para el Sprint 4. |
 
@@ -5650,35 +5644,35 @@ Siguiendo la organización utilizada en el Sprint 2, cada historia se descompone
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 | :---: | :--- | :---: | :--- | :--- | :---: | :--- | :---: |
-| US36 | Recibir notificaciones de registro de cuenta | T4-01 | Generar evento de registro exitoso | Identificar la creación correcta de una cuenta y generar la información necesaria para notificar al usuario. | 4 | Delgado Perez, James Caleb | To-Do |
-| US36 | Recibir notificaciones de registro de cuenta | T4-02 | Preparar contenido de confirmación de cuenta | Construir el contenido del correo de confirmación utilizando los datos del usuario y del registro. | 3 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
-| US36 | Recibir notificaciones de registro de cuenta | T4-03 | Controlar errores del proceso de notificación | Evitar el envío de confirmaciones cuando el registro sea rechazado y registrar los errores de envío sin revertir la creación de la cuenta. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
-| US37 | Recibir notificaciones de gestión de perfil | T4-04 | Detectar actualización exitosa del perfil | Identificar cuándo los cambios del perfil han sido guardados correctamente para iniciar la notificación. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
-| US37 | Recibir notificaciones de gestión de perfil | T4-05 | Construir notificación de actualización de perfil | Preparar el contenido del aviso con información sobre la actualización realizada. | 3 | Daga Chávez, Joaquín Leonardo | To-Do |
-| US37 | Recibir notificaciones de gestión de perfil | T4-06 | Gestionar fallos y operaciones rechazadas | Evitar avisos de éxito ante actualizaciones rechazadas y registrar fallos de envío sin revertir cambios ya guardados. | 4 | Delgado Perez, James Caleb | To-Do |
-| US38 | Recibir notificaciones de gestión de maquinaria | T4-07 | Detectar registro de maquinaria | Identificar el registro correcto de un equipo y obtener los datos necesarios para la notificación. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
-| US38 | Recibir notificaciones de gestión de maquinaria | T4-08 | Detectar cambios de información y estado | Identificar actualizaciones relevantes de los datos o del estado operativo de la maquinaria. | 4 | Delgado Perez, James Caleb | To-Do |
-| US38 | Recibir notificaciones de gestión de maquinaria | T4-09 | Preparar avisos y controlar operaciones fallidas | Construir los avisos para la empresa de alquiler y evitar notificaciones de éxito cuando una operación sea rechazada. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
-| US39 | Recibir notificaciones del ciclo de alquiler | T4-10 | Notificar nuevas solicitudes de alquiler | Generar el aviso dirigido a la empresa de alquiler cuando se registre correctamente una nueva solicitud. | 4 | Daga Chávez, Joaquín Leonardo | To-Do |
-| US39 | Recibir notificaciones del ciclo de alquiler | T4-11 | Notificar confirmación o rechazo de solicitudes | Comunicar a la empresa constructora la decisión registrada sobre su solicitud de alquiler. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
-| US39 | Recibir notificaciones del ciclo de alquiler | T4-12 | Notificar entregas y devoluciones | Generar avisos para los usuarios involucrados cuando se registre correctamente una entrega o devolución. | 4 | Delgado Perez, James Caleb | To-Do |
-| US39 | Recibir notificaciones del ciclo de alquiler | T4-13 | Controlar errores en avisos del alquiler | Registrar los fallos del servicio de notificaciones sin revertir las operaciones de alquiler completadas. | 3 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
-| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-14 | Notificar mantenimientos registrados o programados | Generar avisos cuando se registre o programe correctamente un mantenimiento. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
-| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-15 | Notificar incidencias registradas | Generar una notificación cuando se registre correctamente una incidencia asociada a una maquinaria. | 3 | Daga Chávez, Joaquín Leonardo | To-Do |
-| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-16 | Notificar cambios de estado | Comunicar los cambios relevantes en el estado de mantenimientos e incidencias. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
-| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-17 | Evitar avisos ante operaciones rechazadas | Verificar que las operaciones fallidas no generen notificaciones que indiquen una ejecución exitosa. | 2 | Delgado Perez, James Caleb | To-Do |
-| US41 | Recibir notificaciones de suscripciones | T4-18 | Notificar activación y cambio de plan | Generar avisos cuando una suscripción se active o cuando el usuario cambie correctamente de plan. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
-| US41 | Recibir notificaciones de suscripciones | T4-19 | Notificar resultados de pago | Comunicar al usuario el resultado exitoso o fallido de una transacción relacionada con su suscripción. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
-| US41 | Recibir notificaciones de suscripciones | T4-20 | Notificar cancelación de suscripción | Enviar la confirmación de cancelación e informar sus efectos al usuario asociado. | 3 | Daga Chávez, Joaquín Leonardo | To-Do |
-| US42 | Consultar bandeja unificada de notificaciones | T4-21 | Implementar consulta de bandeja | Obtener las notificaciones asociadas al usuario autenticado y ordenarlas desde la más reciente. | 5 | Delgado Perez, James Caleb | To-Do |
-| US42 | Consultar bandeja unificada de notificaciones | T4-22 | Implementar detalle de notificación | Permitir consultar el contenido y la información del evento asociado a una notificación seleccionada. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
-| US42 | Consultar bandeja unificada de notificaciones | T4-23 | Implementar marcado como leído | Incorporar la operación para actualizar el estado de lectura de una notificación del usuario. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
-| US42 | Consultar bandeja unificada de notificaciones | T4-24 | Restringir acceso a notificaciones | Validar que el usuario solo pueda consultar las notificaciones que le pertenecen y mostrar el estado vacío cuando no existan avisos. | 4 | Daga Chávez, Joaquín Leonardo | To-Do |
-| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-25 | Configurar credenciales y cliente SendGrid | Preparar la configuración segura de SendGrid y el componente de comunicación con el proveedor externo. | 4 | Delgado Perez, James Caleb | To-Do |
-| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-26 | Implementar servicio común de envío | Desarrollar un servicio reutilizable para enviar correos transaccionales generados por los módulos de MaquiGest. | 5 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
-| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-27 | Integrar eventos de los módulos con notificaciones | Vincular los eventos relevantes de cuentas, perfiles, maquinaria, alquileres, mantenimiento e incidencias con el servicio de notificaciones. | 6 | Paredes Chávez, Carlos Augusto | To-Do |
-| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-28 | Integrar eventos de suscripción y pagos | Incorporar el envío de avisos relacionados con activaciones, cambios de plan, resultados de pago y cancelaciones, según los eventos disponibles. | 4 | Daga Chávez, Joaquín Leonardo | To-Do |
-| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-29 | Registrar errores y probar el envío | Gestionar fallos de SendGrid y verificar que un error de correo no revierta una operación de negocio completada. | 5 | Delgado Perez, James Caleb | To-Do |
+| US36 | Recibir notificaciones de registro de cuenta | T4-01 | Generar evento de registro exitoso | Identificar la creación correcta de una cuenta y generar la información necesaria para notificar al usuario. | 4 | Delgado Perez, James Caleb | Done |
+| US36 | Recibir notificaciones de registro de cuenta | T4-02 | Preparar contenido de confirmación de cuenta | Construir el contenido del correo de confirmación utilizando los datos del usuario y del registro. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US36 | Recibir notificaciones de registro de cuenta | T4-03 | Controlar errores del proceso de notificación | Evitar el envío de confirmaciones cuando el registro sea rechazado y registrar los errores de envío sin revertir la creación de la cuenta. | 4 | Paredes Chávez, Carlos Augusto | Done |
+| US37 | Recibir notificaciones de gestión de perfil | T4-04 | Detectar actualización exitosa del perfil | Identificar cuándo los cambios del perfil han sido guardados correctamente para iniciar la notificación. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US37 | Recibir notificaciones de gestión de perfil | T4-05 | Construir notificación de actualización de perfil | Preparar el contenido del aviso con información sobre la actualización realizada. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US37 | Recibir notificaciones de gestión de perfil | T4-06 | Gestionar fallos y operaciones rechazadas | Evitar avisos de éxito ante actualizaciones rechazadas y registrar fallos de envío sin revertir cambios ya guardados. | 4 | Delgado Perez, James Caleb | Done |
+| US38 | Recibir notificaciones de gestión de maquinaria | T4-07 | Detectar registro de maquinaria | Identificar el registro correcto de un equipo y obtener los datos necesarios para la notificación. | 4 | Paredes Chávez, Carlos Augusto | Done |
+| US38 | Recibir notificaciones de gestión de maquinaria | T4-08 | Detectar cambios de información y estado | Identificar actualizaciones relevantes de los datos o del estado operativo de la maquinaria. | 4 | Delgado Perez, James Caleb | Done |
+| US38 | Recibir notificaciones de gestión de maquinaria | T4-09 | Preparar avisos y controlar operaciones fallidas | Construir los avisos para la empresa de alquiler y evitar notificaciones de éxito cuando una operación sea rechazada. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-10 | Notificar nuevas solicitudes de alquiler | Generar el aviso dirigido a la empresa de alquiler cuando se registre correctamente una nueva solicitud. | 4 | Delgado Perez, James Caleb | Done |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-11 | Notificar confirmación o rechazo de solicitudes | Comunicar a la empresa constructora la decisión registrada sobre su solicitud de alquiler. | 4 | Paredes Chávez, Carlos Augusto | Done |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-12 | Notificar entregas y devoluciones | Generar avisos para los usuarios involucrados cuando se registre correctamente una entrega o devolución. | 4 | Delgado Perez, James Caleb | Done |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-13 | Controlar errores en avisos del alquiler | Registrar los fallos del servicio de notificaciones sin revertir las operaciones de alquiler completadas. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-14 | Notificar mantenimientos registrados o programados | Generar avisos cuando se registre o programe correctamente un mantenimiento. | 4 | Paredes Chávez, Carlos Augusto | Done |
+| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-15 | Notificar incidencias registradas | Generar una notificación cuando se registre correctamente una incidencia asociada a una maquinaria. | 3 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-16 | Notificar cambios de estado | Comunicar los cambios relevantes en el estado de mantenimientos e incidencias. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-17 | Evitar avisos ante operaciones rechazadas | Verificar que las operaciones fallidas no generen notificaciones que indiquen una ejecución exitosa. | 2 | Delgado Perez, James Caleb | Done |
+| US41 | Recibir notificaciones de suscripciones | T4-18 | Notificar activación y cambio de plan | Generar avisos cuando una suscripción se active o cuando el usuario cambie correctamente de plan. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US41 | Recibir notificaciones de suscripciones | T4-19 | Notificar resultados de pago | Comunicar al usuario el resultado exitoso o fallido de una transacción relacionada con su suscripción. | 4 | Paredes Chávez, Carlos Augusto | Done |
+| US41 | Recibir notificaciones de suscripciones | T4-20 | Notificar cancelación de suscripción | Enviar la confirmación de cancelación e informar sus efectos al usuario asociado. | 3 | Paredes Chávez, Carlos Augusto | Done |
+| US42 | Consultar bandeja unificada de notificaciones | T4-21 | Implementar consulta de bandeja | Obtener las notificaciones asociadas al usuario autenticado y ordenarlas desde la más reciente. | 5 | Delgado Perez, James Caleb | Done |
+| US42 | Consultar bandeja unificada de notificaciones | T4-22 | Implementar detalle de notificación | Permitir consultar el contenido y la información del evento asociado a una notificación seleccionada. | 4 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| US42 | Consultar bandeja unificada de notificaciones | T4-23 | Implementar marcado como leído | Incorporar la operación para actualizar el estado de lectura de una notificación del usuario. | 4 | Paredes Chávez, Carlos Augusto | Done |
+| US42 | Consultar bandeja unificada de notificaciones | T4-24 | Restringir acceso a notificaciones | Validar que el usuario solo pueda consultar las notificaciones que le pertenecen y mostrar el estado vacío cuando no existan avisos. | 4 | Delgado Perez, James Caleb | Done |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-25 | Configurar credenciales y cliente SendGrid | Preparar la configuración segura de SendGrid y el componente de comunicación con el proveedor externo. | 4 | Delgado Perez, James Caleb | Done |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-26 | Implementar servicio común de envío | Desarrollar un servicio reutilizable para enviar correos transaccionales generados por los módulos de MaquiGest. | 5 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-27 | Integrar eventos de los módulos con notificaciones | Vincular los eventos relevantes de cuentas, perfiles, maquinaria, alquileres, mantenimiento e incidencias con el servicio de notificaciones. | 6 | Paredes Chávez, Carlos Augusto | Done |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-28 | Integrar eventos de suscripción y pagos | Incorporar el envío de avisos relacionados con activaciones, cambios de plan, resultados de pago y cancelaciones, según los eventos disponibles. | 4 | Paredes Chávez, Carlos Augusto | Done |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-29 | Registrar errores y probar el envío | Gestionar fallos de SendGrid y verificar que un error de correo no revierta una operación de negocio completada. | 5 | Delgado Perez, James Caleb | Done |
 
 #### Seguimiento y resultados del Sprint Backlog
 
@@ -6002,9 +5996,15 @@ Durante el Sprint 4, el equipo CleanCode realizó el despliegue actualizado de l
 
 El despliegue del backend se realizó desde la rama `main` del repositorio `maquigest-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `2ce6ff9` se encontraba en estado **Running**, con una instancia operativa.
 
+**MaquiGest deployment platform:**
+![Despliegue del platform](assets/images/sprint-3/deployment/deployment-github-bakend.jfif)
+
+**MaquiGest deployment webapp:**
+![Despliegue del webapp](assets/images/sprint-3/deployment/deployment-github-frontend.jfif)
+
 **Backend — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run
 
-![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/maquigest-backend-northflank.png)
+![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/maquigest-backend-northflank1.png)
 
 *Figura 10. Despliegue del backend MaquiGest Platform en Northflank, desde la rama main, con el servicio en estado Running.*
 
@@ -6014,17 +6014,18 @@ La base de datos de la plataforma se desplegó mediante el addon `maquigest-mysq
 
 *Figura 11. Addon maquigest-mysql desplegado en Northflank con una instancia en estado Running.*
 
-Adicionalmente, se verificó la conexión a la base de datos desplegada mediante MySQL Workbench. La consulta `SHOW TABLES` sobre el esquema `maquigest_platform` devolvió **17 tablas**, confirmando que el esquema se encontraba accesible desde el entorno de administración.
+Adicionalmente, se verificó la conexión a la base de datos desplegada mediante MySQL Workbench. La consulta `SHOW TABLES` sobre el esquema `maquigest_platform` devolvió **26 tablas**, confirmando que el esquema se encontraba accesible desde el entorno de administración.
 
 ![Consulta de tablas de MaquiGest en MySQL Workbench](assets/images/sprint-3/deployment/maquigest-mysql-workbench.png)
 
-*Figura 12. Consulta del esquema maquigest_platform mediante MySQL Workbench, con 17 tablas identificadas.*
+*Figura 12. Consulta del esquema maquigest_platform mediante MySQL Workbench, con 26 tablas identificadas.*
 
 La Web Application de MaquiGest se publicó en Vercel. El panel de despliegue mostró el estado **Ready** en el entorno **Production**, con la rama `main` como origen de la versión publicada y el dominio público asociado a la aplicación.
 
 **Web Application — Production:** https://maquigest-webapp-cleancode.vercel.app/
 
-![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/maquigest-webapp-vercel.png)
+![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/maquigest-webapp-vercel1.jfif)
+![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/maquigest-webapp-vercel2.jfif)
 
 *Figura 13. Despliegue de MaquiGest WebApp en Vercel con estado Ready y entorno Production.*
 
@@ -6383,7 +6384,7 @@ El video About-the-Product presenta de manera clara y dinámica la propuesta de 
 
 **Video About-the-Product:** [Ver video About-the-Product](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQBughACCTT3TKceHs9kcIpFAenxCJlYrLbrMUlsc3tr8lU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=bde0Am)
 
-# Conclusiones
+# Conclusiones 
 
 ## Conclusiones y recomendaciones
 
@@ -6391,7 +6392,7 @@ A lo largo de los cuatro Sprints, MaquiGest evoluciono de manera progresiva e in
 
 Durante el Sprint 4, el equipo CleanCode centro su trabajo en depurar, actualizar y corregir lo implementado en el Sprint 3, atendiendo las observaciones tecnicas, de diseno y de validacion detectadas en la iteracion anterior. Se revisaron y ajustaron los seis Bounded Contexts, compuestos por IAM, Profiles, Inventory, Rentals, Maintenance y Suscriptions, junto con el modulo transversal Shared, fortaleciendo la separacion de capas, el uso de Domain-Driven Design y CQRS, la definicion de Aggregates, Value Objects e invariantes de dominio, y la distincion entre los objetos de dominio y las entidades de persistencia.
 
-Asimismo, se corrigieron y consolidaron los flujos funcionales y de comunicacion entre la Web Application en Angular publicada en Vercel y los servicios REST del backend desplegados en Northflank junto con la base de datos MySQL de 17 tablas. Esto permitio resolver inconsistencias en procesos como autenticacion con JWT, perfiles empresariales, disponibilidad y gestion de maquinaria, solicitudes de alquiler, entregas, devoluciones, incidencias, mantenimiento y suscripciones, ademas de reforzar el manejo de errores, la internacionalizacion de mensajes y la eliminacion definitiva de dependencias con la Fake API.
+Asimismo, se corrigieron y consolidaron los flujos funcionales y de comunicacion entre la Web Application en Angular publicada en Vercel y los servicios REST del backend desplegados en Northflank junto con la base de datos MySQL de 26 tablas. Esto permitio resolver inconsistencias en procesos como autenticacion con JWT, perfiles empresariales, disponibilidad y gestion de maquinaria, solicitudes de alquiler, entregas, devoluciones, incidencias, mantenimiento y suscripciones, ademas de reforzar el manejo de errores, la internacionalizacion de mensajes y la eliminacion definitiva de dependencias con la Fake API.
 
 De manera paralela, se actualizaron los artefactos de analisis, modelado y documentacion para mantener la coherencia entre el codigo y el diseno del sistema, incluyendo OpenAPI y Swagger UI, diagramas C4, diagramas de clases, modelo de base de datos, Event Storming, User Stories y Product Backlog. Finalmente, el control de versiones con Git, GitHub y GitFlow, junto con las pruebas, las verificaciones en produccion y los recursos audiovisuales About the Product y About the Team, permitio consolidar una plataforma mas estable, trazable y lista para su entrega final.
 
@@ -6407,6 +6408,7 @@ De manera paralela, se actualizaron los artefactos de analisis, modelado y docum
 8. **Conservar un proceso de publicación y versionamiento controlado.** Continuar utilizando GitFlow, Pull Requests, ramas release y tags basados en Semantic Versioning para mantener la trazabilidad de las versiones publicadas. Asimismo, verificar la sincronización entre las ramas develop y main antes de realizar nuevos despliegues.
 9. **Mantener la trazabilidad entre requisitos, implementación y evidencias.** Continuar relacionando las User Stories, Technical Stories, Product Backlog, Sprint Backlog, commits, Pull Requests, endpoints REST, pruebas y evidencias del informe, de manera que cada avance funcional pueda identificarse y verificarse durante las siguientes evaluaciones.
 10. **Priorizar la estabilización de MaquiGest antes de la entrega final.** Concentrar los esfuerzos en corregir las observaciones pendientes, validar los principales procesos de negocio, revisar la experiencia de usuario y consolidar las evidencias técnicas y audiovisuales del producto, evitando incorporar nuevas funcionalidades que puedan comprometer el alcance o la estabilidad de la plataforma.
+11. **Implementar funcionalidades que ya fueron desarrolladas.** Implementar funciones ya desarrolladas como recuperacion de contraseña, verificación de correo y notificaciones.
 
 ---
 
