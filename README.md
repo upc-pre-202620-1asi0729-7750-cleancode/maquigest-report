@@ -3603,19 +3603,31 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Representa los agregados SubscriptionPlan y UserSubscription, junto con sus Value Objects, eventos y contratos de repositorio.
 
-**Conexión de la Capa:** Domain define las reglas del catálogo de planes y del ciclo de vida de las suscripciones.
+**Conexión de la Capa:** Representa los agregados SubscriptionPlan, UserSubscription, SubscriptionCheckout y Notification, sus Value Objects, enumeraciones, eventos de dominio y contratos de persistencia.
 
 #### A.1. SubscriptionPlan Aggregate
 
 ![Class Diagram — Subscription Domain SubscriptionPlan Aggregate](./assets/md-images-chapter4/subscription-domain-subscription-plan-agreggate.png)
 
-**Descripción:** Detalla el agregado `SubscriptionPlan`, su precio, ciclo de facturación, estado, beneficios y Value Objects asociados.
+**Descripción:** Detalla la estructura de los planes de suscripción, sus precios, ciclos de facturación, beneficios, estados y Value Objects asociados.
 
 #### A.2. UserSubscription Aggregate
 
 ![Class Diagram — Subscription Domain UserSubscription Aggregate](./assets/md-images-chapter4/subscription-domain-user-subscription-agreggate.png)
 
-**Descripción:** Presenta el agregado `UserSubscription`, su periodo, plan seleccionado, estado y operaciones de modificación o cancelación.
+**Descripción:** Representa el ciclo de vida de las suscripciones, sus periodos de vigencia, estados, reglas de dominio y eventos de activación y cancelación.
+
+#### A.3. SubscriptionCheckout Aggregate
+
+![Class Diagram — Subscription Domain SubscriptionCheckout Aggregate](./assets/md-images-chapter4/subscription-domain-checkout-aggregate.png)
+
+**Descripción:** Representa el agregado SubscriptionCheckout, encargado de gestionar las sesiones de pago mediante Stripe, incluyendo sus identificadores, importes, vencimientos, estados y reglas de confirmación de pagos.
+
+#### A.4. Notification Aggregate
+
+![Class Diagram — Subscription Domain Notification Aggregate](./assets/md-images-chapter4/subscription-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, encargado de gestionar las notificaciones asociadas a la activación y cancelación de suscripciones, incluyendo sus Value Objects, estados de lectura, reglas de dominio y mecanismos de deduplicación.
 
 ### B. Application Layer
 
@@ -3623,13 +3635,13 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los servicios de comandos y consultas, puertos de integración y modelos de lectura utilizados para gestionar suscripciones.
 
-**Conexión de la Capa:** Application coordina los casos de uso mediante Domain y utiliza los puertos necesarios para integrarse con IAM.
+**Conexión de la Capa:** Presenta los servicios de comandos y consultas, puertos, ejecutores transaccionales y event handlers utilizados para gestionar suscripciones, checkout y notificaciones.
 
 #### B.1. Application Packages
 
 ![Class Diagram — Subscription Application Packages](./assets/md-images-chapter4/subscription-application-packages.png)
 
-**Descripción:** Representa la distribución de los paquetes de comandos, consultas, servicios, puertos y modelos de lectura, junto con sus dependencias.
+**Descripción:** Representa la organización y las dependencias entre los paquetes de aplicación, servicios de comandos y consultas, puertos de integración y procesamiento de eventos.
 
 ### C. Infrastructure Layer
 
@@ -3637,19 +3649,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta la persistencia JPA, inicialización de planes y adaptadores de integración con IAM.
 
-**Conexión de la Capa:** Infrastructure implementa los contratos de persistencia y los puertos requeridos por las capas internas.
+**Conexión de la Capa:** Presenta los adaptadores de persistencia, mecanismos de publicación de eventos, inicialización de planes e integraciones con IAM y Stripe.
 
 #### C.1. Infrastructure Packages
 
 ![Class Diagram — Subscription Infrastructure Packages](./assets/md-images-chapter4/subscription-infrastructure-packages.png)
 
-**Descripción:** Muestra la organización de los paquetes de infraestructura y las dependencias entre persistencia, inicialización e integración.
+**Descripción:** Representa la organización y las dependencias entre los paquetes de persistencia, conversión de Value Objects, inicialización de datos e integración externa.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — Subscription Infrastructure Persistence](./assets/md-images-chapter4/subscription-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores utilizados para persistir planes y suscripciones.
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers, converters y adaptadores utilizados para persistir planes, suscripciones, checkout y notificaciones.
 
 ### D. Interfaces Layer
 
@@ -3657,19 +3669,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y contratos publicados por Subscriptions.
 
-**Conexión de la Capa:** Interfaces comunica las solicitudes externas con Application y permite exponer información de suscripciones a otros contextos.
+**Conexión de la Capa:** Representa los controladores REST, recursos, transformadores, políticas de autorización y contratos publicados por Subscriptions.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — Subscription Interfaces Packages](./assets/md-images-chapter4/subscription-interfaces-packages.png)
 
-**Descripción:** Representa la estructura de los paquetes de Interfaces y sus dependencias con los servicios de Application.
+**Descripción:** Presenta la organización y las dependencias entre los paquetes REST, seguridad, recursos, transformadores y servicios de aplicación.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — Subscription Interfaces REST](./assets/md-images-chapter4/subscription-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores REST, modelos de entrada y salida y transformadores utilizados en las operaciones de planes y suscripciones.
+**Descripción:** Detalla los contratos HTTP, recursos y mecanismos de autorización utilizados para consultar planes, gestionar suscripciones, procesar checkout y administrar notificaciones.
 
 ## IAM
 
