@@ -5803,8 +5803,9 @@ Como resultado del proceso de integración, se prepararon las versiones del back
 
 | Repository | Release | Branch | Commit Id | Fecha |
 |---|---|---|---|---|
-| maquigest-platform | v1.0.0 | main | 601a991 | 12/11/2026 |
-| maquigest-webapp | v2.0.0 | main | f341489 | 12/11/2026 |
+| maquigest-platform | v2.0.0 | main | c33b034 | 24/11/2026 |
+| maquigest-webapp | v3.0.0 | main | 679f288 | 24/11/2026 |
+| maquigest-website | v4.0.0 | main | 9659833 | 28/11/2026 |
 
 Estas referencias permiten identificar las versiones preparadas para su publicación. La configuración del despliegue y las evidencias de funcionamiento de los servicios en la nube se desarrollan en la sección 5.2.3.7. Software Deployment.
 
@@ -6421,3 +6422,12 @@ En este anexo se consolidan los principales recursos audiovisuales utilizados co
 | **About the Team** | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-7750-cleancode-about-the-team-sprint-3`<br>**Formato:** `.mp4` | Video que resume el proceso de trabajo realizado, incluyendo escenas de sesiones de trabajo real del equipo. Incluye además el testimonio ante cámara de cada participante describiendo actividades realizadas, logro de outcomes y desarrollo de competencias alcanzados. | [Ver About en Youtube](https://youtu.be/-UoV_7GcAb8) |
 | **About the Product** | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-7750-cleancode-about-the-product-sprint-3`<br>**Formato:** `.mp4` | Orientación promocional, resumiendo el modelo de negocio, las características y beneficios del producto, incluyendo algunas escenas de interacción con el producto y al menos una opinión por cada segmento objetivo. | [Ver About the Product en Microsoft Share](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQBughACCTT3TKceHs9kcIpFAenxCJlYrLbrMUlsc3tr8lU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=bde0Am) |
 | **About the Team** | **Cantidad:** 1 video<br>**Nomenclatura:** `upc-pre-202620-1asi0729-7750-cleancode-about-the-team-sprint-3`<br>**Formato:** `.mp4` | Video que resume el proceso de trabajo realizado, incluyendo escenas de sesiones de trabajo real del equipo. Incluye además el testimonio ante cámara de cada participante describiendo actividades realizadas, logro de outcomes y desarrollo de competencias alcanzados. | [Ver About the Team en Microsoft Share](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQDciBmwDFCQTJiqSUFUREH2AZgQaN2w8Tiqz_uIjISrxBw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=2494IX) |
+
+## Anexo D. Usuarios de prueba para Web Application
+
+En este anexo se registran los usuarios de prueba de cada segmento objetivo para Web Application.
+
+| Correo Electrónico | Tipo de empresa/segmento objetivo |
+|--------------------|-----------------------------------|
+| ajmsy06@gmail.com | Empresa de Alquiler                |
+| calebdelgado1978@gmail.com | Empresa constructora      |
