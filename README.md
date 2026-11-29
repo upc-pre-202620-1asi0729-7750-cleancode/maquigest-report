@@ -4974,7 +4974,7 @@ Durante el Sprint 3, el equipo CleanCode orientó sus actividades al desarrollo 
 
 La planificación comprendió la implementación de servicios para autenticación, perfiles empresariales, gestión de maquinaria, disponibilidad, solicitudes de alquiler, entregas, devoluciones, mantenimiento, incidencias y suscripciones. Asimismo, se contemplaron actividades relacionadas con la persistencia de datos, validación de solicitudes, gestión de respuestas HTTP y documentación OpenAPI.
 
-Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Spring Backlog 3 - MaquiGest**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
+Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Sprint Backlog 3 - MaquiGest**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
 
 **Sprint Goal:** Implementar e integrar los servicios principales del backend de MaquiGest con la Web Application y la base de datos MySQL, permitiendo la ejecución de operaciones reales mediante endpoints REST y reduciendo la dependencia de los servicios simulados.
 
@@ -5545,11 +5545,9 @@ Durante el Sprint 4, el equipo CleanCode orientó sus actividades al desarrollo 
 
 La planificación comprendió la implementación de servicios para autenticación, perfiles empresariales, gestión de maquinaria, disponibilidad, solicitudes de alquiler, entregas, devoluciones, mantenimiento, incidencias y suscripciones. Asimismo, se contemplaron actividades relacionadas con la persistencia de datos, validación de solicitudes, gestión de respuestas HTTP y documentación OpenAPI.
 
-Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Spring Backlog 4 - MaquiGest**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
+Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Sprint Backlog 4 - MaquiGest**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
 
 **Sprint Goal:** Corregir y actualizar los servicios principales del backend de MaquiGest con la Web Application y la base de datos MySQL, permitiendo la ejecución de operaciones reales mediante endpoints REST y reduciendo la dependencia de los servicios simulados.
-
-**Sprint Backlog Board:** Pendiente de incorporar el enlace compartido del tablero Trello.
 
 #### Evidencias del Sprint Backlog 4
 
@@ -5606,13 +5604,13 @@ El Sprint Backlog 4 comprende las siete historias de usuario de la épica EP09 (
 
 | Status | Cantidad de tareas | Porcentaje |
 |---|---:|---:|
-| To-Do | 29 | 100 % |
+| To-Do | 0 | 0 % |
 | In-Progress | 0 | 0 % |
 | Review | 0 | 0 % |
-| Done | 0 | 0 % |
+| Done | 29 | 100 % |
 | **Total** | **29** | **100 %** |
 
-La estimación propuesta para el Sprint 4 asciende a 113 horas. Esta cantidad corresponde a una previsión de esfuerzo para las tareas planificadas y no representa horas efectivamente trabajadas.
+La estimación propuesta para el Sprint 4 asciende a 114 horas. Esta cantidad corresponde a una previsión de esfuerzo para las tareas planificadas y no representa horas efectivamente trabajadas.
 
 La distribución contempla la generación de notificaciones a partir de eventos exitosos, la preparación de los contenidos de los avisos, el tratamiento de errores de envío y la implementación de una bandeja unificada. También incluye la integración con SendGrid para centralizar el envío de correos relacionados con las cuentas, perfiles, maquinaria, alquileres, mantenimiento, incidencias y suscripciones.
 
@@ -5906,7 +5904,7 @@ La configuración y actualización de OpenAPI se respaldan mediante los siguient
 |---|---|---|---|
 | maquigest-platform | [d68047a](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/d68047a) | `feat(shared): configure OpenAPI and virtual threads.` | Configuración de OpenAPI en la infraestructura compartida. |
 | maquigest-platform | [986e956](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/986e956) | `test(ddd): close final architecture and API regression` | Verificaciones de arquitectura y regresión de la API. |
-| maquigest-platform | [2ce6ff9](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/2ce6ff9) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
+| maquigest-platform | [c33b034](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/c33b034) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
 
 #### Resultados de la documentación de servicios
 
@@ -5920,7 +5918,7 @@ Los commits vinculados permiten rastrear las configuraciones de OpenAPI realizad
 
 Durante el Sprint 4, el equipo CleanCode realizó el despliegue actualizado de los componentes de MaquiGest en servicios de alojamiento en la nube. El backend desarrollado con Spring Boot y la base de datos MySQL se alojaron en Northflank; la Web Application desarrollada con Angular se publicó en Vercel; y la Landing Page se publicó en Netlify.
 
-El despliegue del backend se realizó desde la rama `main` del repositorio `maquigest-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `2ce6ff9` se encontraba en estado **Running**, con una instancia operativa.
+El despliegue del backend se realizó desde la rama `main` del repositorio `maquigest-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `c33b034` se encontraba en estado **Running**, con una instancia operativa.
 
 **MaquiGest deployment platform:**
 ![Despliegue del platform](assets/images/sprint-3/deployment/deployment-github-bakend.jfif)
@@ -5930,7 +5928,7 @@ El despliegue del backend se realizó desde la rama `main` del repositorio `maqu
 
 **Backend — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run
 
-![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/maquigest-backend-northflank1.png)
+![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/maquigest-backend-northflank1.jfif)
 
 *Figura 10. Despliegue del backend MaquiGest Platform en Northflank, desde la rama main, con el servicio en estado Running.*
 
@@ -6017,19 +6015,25 @@ Por otro lado, los cambios realizados en `maquigest-webapp` permitieron adaptar 
 
 La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 4 y evidencia el trabajo colaborativo del equipo en la implementación, integración y despliegue del backend de MaquiGest.
 
-## 5.3. Validation Interviews.
-### 5.3.1. Diseño de Entrevistas.
-En esta sección se presenta el diseño de entrevistaas de validación aplicado para la plataforma MaquiGest, con el objetivo de recopilar la percepción de nuestros usuarios anteriormente entrevistados respecto a la porpuesta de valor, la claridad de la información, la utilidad de las funcionalidades implementadas y la experiencia general de interacción con el producto digital. Estas entrevistados fueron planteadas para evaluar tanto el Landing Page como la Web Application, priorizando la validación de los flujos principales de navegación, monitoreo, alertas y visualización de información relevante para los segmentos objetivos.
+## 5.3. Validation Interviews
 
+### 5.3.1. Diseño de Entrevistas
 
-**Objetivos de las entrevistas:** El objetivo principal de las entrevistas de validación fue conocer la opinión de los participantes sobre la experiencia de uso de MaquiGest, especialmente en relacion con:
+En esta sección se presenta el diseño de las entrevistas de validación aplicadas para la plataforma MaquiGest, con el objetivo de recopilar la percepción de los usuarios entrevistados anteriormente respecto a la propuesta de valor, la claridad de la información, la utilidad de las funcionalidades implementadas y la experiencia general de interacción con el producto digital.
 
+Estas entrevistas fueron planteadas para evaluar tanto el Landing Page como la Web Application, priorizando la validación de los principales flujos de navegación y de las funcionalidades relacionadas con la consulta de maquinaria, la disponibilidad de equipos, la gestión de solicitudes y contratos, el mantenimiento y la visualización de información relevante para las empresas de alquiler de maquinaria y construcción.
 
-* la comprensión de la propuesta de la plataforma.
-* la facilidad de navegación entre las secciones del sistema
-* la claridad de la información sobre monitoreo de agua y gas
-* la comprensión del estado de los dispositivos y sensores
-* el grado de satisfación general con la plataforma
+**Objetivos de las entrevistas:**
+
+El objetivo principal de las entrevistas de validación fue conocer la opinión de los participantes sobre la experiencia de uso de MaquiGest, especialmente en relación con:
+
+- La comprensión de la propuesta de valor de la plataforma.
+- La facilidad de navegación entre las secciones del sistema.
+- La claridad de la información sobre la maquinaria y los equipos disponibles.
+- La facilidad para consultar la disponibilidad de los equipos y revisar la información relacionada con los alquileres.
+- La utilidad de las funcionalidades para gestionar solicitudes, contratos y actividades de mantenimiento.
+- La claridad de la información sobre los planes de suscripción.
+- El grado de satisfacción general con la plataforma.
 
 **Estructura de la entrevista**
 
@@ -6037,24 +6041,31 @@ La entrevista fue diseñada en dos bloques: datos generales del entrevistado y p
 
 **A. Datos generales**
 
-Este bloque tuvo como finalidad identificar información básica del participante y contextualizar su perfil dentro de los segmentos objetivo.
+Este bloque tuvo como finalidad identificar información básica del participante y contextualizar su perfil dentro de los segmentos objetivo de MaquiGest.
+
 Las preguntas utilizadas fueron las siguientes:
-* ¿Cuál es su nombre?
-* ¿Cuántos años tiene?
-* ¿En qué distrito trabaja o reside?
-* ¿Cuál es su ocupación actual?
+
+- ¿Cuál es su nombre?
+- ¿Cuántos años tiene?
+- ¿En qué distrito trabaja o reside?
+- ¿Cuál es su ocupación actual?
+- ¿Qué relación tiene con las actividades de alquiler de maquinaria o construcción?
 
 **B. Preguntas de validación**
 
 Este bloque estuvo orientado a recoger apreciaciones cualitativas sobre la interfaz, la navegación, la utilidad de las funcionalidades y la satisfacción general con la solución.
+
 Las preguntas planteadas fueron las siguientes:
 
-* ¿Qué opinión tiene sobre el diseño visual y la apariencia general de nuestra plataforma?
-* ¿Le resultó fácil y rápido navegar entre las diferentes secciones del sistema?
-* ¿Considera útil contar con el selector de idioma (EN/ES)?
-* ¿La información mostrada sobre los equipos, la disponibilidad o los planes de suscripción se entienden con claridad?
-* ¿Le pareció sencillo buscar maquinaria y revisar el estado de sus solicitudes o contratos?
-* ¿Utilizaría nuestra plataforma de manera regular en su trabajo u operaciones diarias?
+- ¿Qué opinión tiene sobre el diseño visual y la apariencia general de nuestra plataforma?
+- ¿Le resultó fácil y rápido navegar entre las diferentes secciones del sistema?
+- ¿Considera útil contar con el selector de idioma (EN/ES)?
+- ¿La información mostrada sobre los equipos, su disponibilidad y los planes de suscripción se entiende con claridad?
+- ¿Le pareció sencillo buscar maquinaria y consultar la información relacionada con las solicitudes y los contratos de alquiler?
+- ¿Considera que las funcionalidades disponibles facilitan la administración de la maquinaria y las operaciones de alquiler?
+- ¿La información relacionada con el mantenimiento de los equipos le resulta clara y útil?
+- ¿Utilizaría nuestra plataforma de manera regular en la gestión de su empresa o en sus actividades de trabajo?
+
 
 ### 5.3.2. Registro de entrevistas
 
