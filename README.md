@@ -5808,34 +5808,6 @@ La selección presentada permite identificar los principales cambios técnicos r
 
 Los commits de integración y Merge Pull Requests no deben interpretarse como aportes individuales equivalentes a los commits originales de desarrollo. La autoría puede consultarse directamente en GitHub.[cite: 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
 
-#### Integración entre backend y Web Application
-
-Una de las actividades principales del Sprint 3 fue la sustitución de la Fake API por conexiones HTTP hacia los servicios implementados en Spring Boot.
-
-Para ello, se modificaron componentes de infraestructura del frontend, manteniendo la lógica de presentación y delegando las operaciones del negocio a los servicios backend.
-
-La integración comprendió los siguientes procesos:
-
-- Registro e inicio de sesión mediante servicios de autenticación y autorización.
-- Consulta y administración de información empresarial.
-- Registro, búsqueda y consulta de disponibilidad de maquinaria.
-- Creación y seguimiento de solicitudes de alquiler.
-- Gestión de operaciones de entrega y devolución.
-- Registro y consulta de incidencias y mantenimientos.
-- Consulta de planes y gestión de suscripciones.
-
-Asimismo, se incorporaron ajustes en la gestión de errores y estados de operación para proporcionar respuestas coherentes ante situaciones como restricciones de disponibilidad, solicitudes inválidas y conflictos de negocio.
-
-#### Mejoras de arquitectura y validación
-
-Además de la implementación funcional, el equipo realizó actividades orientadas a fortalecer la separación de responsabilidades entre los Bounded Contexts.
-
-Entre las mejoras registradas se encuentran la publicación de contratos de consulta entre IAM y Profiles, la separación de operaciones de Inventory y Rentals mediante ACL y la incorporación de verificaciones arquitectónicas para identificar dependencias no permitidas.
-
-También se añadieron pruebas y controles de regresión relacionados con rutas REST, autenticación, persistencia y transacciones. La existencia de estos cambios se encuentra documentada en los commits de GitHub; los resultados de ejecución deben respaldarse mediante registros o capturas reales de las pruebas.
-
-Estas actividades permitieron mejorar la trazabilidad técnica sin modificar el propósito funcional de los servicios existentes.
-
 #### GitFlow y versiones publicadas
 
 Como resultado del proceso de integración, se prepararon las versiones del backend y de la Web Application mediante sus respectivas ramas release.
@@ -5849,14 +5821,13 @@ Estas referencias permiten identificar las versiones preparadas para su publicac
 
 #### Resultados del desarrollo
 
-A partir de los cambios registrados en los repositorios, se evidencia la implementación de los servicios backend principales de MaquiGest, su integración con la aplicación Angular y la adopción de mecanismos de control de versiones para organizar el trabajo del equipo.
+A partir de los cambios registrados en los repositorios, se evidencia la implementación de los servicios *backend* principales de MaquiGest, su integración con la aplicación Angular y la adopción de mecanismos de control de versiones para organizar el trabajo del equipo.
 
-El desarrollo comprendió los seis Bounded Contexts de la plataforma, la exposición de recursos REST, la persistencia con MySQL, la integración de autenticación JWT y la documentación OpenAPI.
+El desarrollo comprendió los seis **Bounded Contexts** de la plataforma, la exposición de recursos **REST**, la persistencia con **MySQL**, la integración de autenticación mediante **JWT** y la documentación con **OpenAPI**.
 
-Además, los commits muestran actividades de refactorización, validación y preparación de releases que contribuyeron a la consolidación técnica de la solución.
+Asimismo, el historial de *commits* refleja actividades de refactorización, validación y preparación de *releases*, las cuales contribuyeron a la consolidación técnica de la solución.
 
-En conclusión, las evidencias de desarrollo del Sprint 3 permiten relacionar las funcionalidades implementadas con cambios concretos de código fuente, manteniendo trazabilidad mediante ramas, commits y versiones del proyecto.
-
+Las evidencias de desarrollo del **Sprint 4** permiten vincular las funcionalidades implementadas con cambios concretos en el código fuente, asegurando la trazabilidad a través de las ramas, *commits* y versiones del proyecto.
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
