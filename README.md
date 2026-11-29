@@ -3783,75 +3783,81 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 ![Class Diagram — Profiles Domain](./assets/md-images-chapter4/profiles-domain.png)
 
-**Explicación del Proceso:** Representa `CompanyProfile` como Aggregate Root, junto con sus Value Objects, eventos y contrato de repositorio.
+**Explicación del Proceso:** Representa los agregados CompanyProfile y Notification, sus Value Objects, enumeraciones, eventos de dominio y contratos de persistencia.
 
-**Conexión de la Capa:** Domain concentra las reglas relacionadas con la información empresarial y mantiene el modelo desacoplado de la persistencia.
+**Conexión de la Capa:** Domain encapsula las reglas de negocio relacionadas con la identidad empresarial, información de contacto, ubicación geográfica y gestión de notificaciones, manteniendo su independencia respecto a la persistencia y los mecanismos de integración.
 
 #### A.1. CompanyProfile Aggregate
 
 ![Class Diagram — Profiles Domain CompanyProfile Aggregate](./assets/md-images-chapter4/profiles-domain-company-profile-aggregate.png)
 
-**Descripción:** Detalla el agregado `CompanyProfile`, sus atributos de identidad empresarial, contacto, dirección y Value Objects asociados.
+**Descripción:** Detalla el agregado CompanyProfile, sus atributos de identidad empresarial, información de contacto, ubicación geográfica, Value Objects y eventos asociados a la creación y actualización de perfiles.
+
+#### A.2. Notification Aggregate
+
+![Class Diagram — Profiles Domain Notification Aggregate](./assets/md-images-chapter4/profiles-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, encargado de gestionar las notificaciones de creación y actualización de perfiles empresariales, incluyendo sus identificadores, estados de lectura, Value Objects y mecanismos de deduplicación.
 
 ### B. Application Layer
 
 ![Class Diagram — Profiles Application](./assets/md-images-chapter4/profiles-application.png)
 
-**Explicación del Proceso:** Presenta los servicios de comandos y consultas que coordinan la creación, actualización y recuperación de perfiles empresariales.
+**Explicación del Proceso:** Presenta los servicios de comandos y consultas, ejecutores transaccionales, puertos de integración y event handlers que coordinan la creación, actualización, consulta y aprovisionamiento de perfiles empresariales, así como la gestión de notificaciones.
 
-**Conexión de la Capa:** Application gestiona los casos de uso de Profiles y utiliza contratos de integración con IAM.
+**Conexión de la Capa:** Application coordina los casos de uso de Profiles mediante los contratos del dominio y los puertos de integración con IAM, gestionando las operaciones transaccionales y el procesamiento de eventos.
 
 ### C. Infrastructure Layer
 
 ![Class Diagram — Profiles Infrastructure](./assets/md-images-chapter4/profiles-infrastructure.png)
 
-**Explicación del Proceso:** Presenta los componentes de persistencia JPA, integración con IAM, reconciliación de perfiles y publicación de eventos.
+**Explicación del Proceso:** Presenta los adaptadores de persistencia JPA, assemblers, converters, mecanismos de publicación de eventos, integración con IAM y reconciliación automática de perfiles empresariales.
 
-**Conexión de la Capa:** Infrastructure implementa los contratos técnicos que permiten almacenar perfiles y comunicarse con otros contextos.
+**Conexión de la Capa:** Infrastructure implementa los contratos de persistencia e integración, proporcionando acceso a la base de datos y comunicación con otros Bounded Contexts, sin acoplar las reglas del dominio a las tecnologías utilizadas.
 
 #### C.1. Infrastructure Packages
 
 ![Class Diagram — Profiles Infrastructure Packages](./assets/md-images-chapter4/profiles-infrastructure-packages.png)
 
-**Descripción:** Muestra la organización de los paquetes de persistencia e integración y sus dependencias principales.
+**Descripción:** Representa la organización y las dependencias de los paquetes de persistencia, adaptación de repositorios, conversión de Value Objects, reconciliación de perfiles e integración con IAM.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — Profiles Infrastructure Persistence](./assets/md-images-chapter4/profiles-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores utilizados para almacenar información de perfiles empresariales.
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers, embeddables, converters y adaptadores utilizados para almacenar perfiles empresariales y notificaciones, manteniendo la separación entre el modelo de dominio y el modelo de persistencia.
 
 #### C.3. Infrastructure Integration
 
 ![Class Diagram — Profiles Infrastructure Integration](./assets/md-images-chapter4/profiles-infrastructure-integration.png)
 
-**Descripción:** Presenta los adaptadores y componentes responsables de sincronizar información de identidad y perfiles mediante integración con IAM.
+**Descripción:** Presenta los adaptadores y componentes responsables de obtener información de identidad empresarial mediante los contratos publicados por IAM, aprovisionar perfiles y publicar eventos de integración.
 
 ### D. Interfaces Layer
 
 ![Class Diagram — Profiles Interfaces](./assets/md-images-chapter4/profiles-interfaces.png)
 
-**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y componentes de integración del contexto.
+**Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores, políticas de autorización y eventos de integración utilizados para gestionar perfiles empresariales y notificaciones.
 
-**Conexión de la Capa:** Interfaces recibe solicitudes relacionadas con perfiles empresariales y delega su procesamiento a Application.
+**Conexión de la Capa:** Interfaces comunica las solicitudes externas con los servicios de aplicación mediante contratos HTTP, mecanismos de transformación y políticas de autorización que garantizan el acceso correspondiente a los perfiles y notificaciones.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — Profiles Interfaces Packages](./assets/md-images-chapter4/profiles-interfaces-package.png)
 
-**Descripción:** Representa la estructura de los paquetes de Interfaces y las relaciones entre componentes REST y eventos.
+**Descripción:** Representa la organización y las dependencias entre los paquetes REST, recursos, transformadores, seguridad, servicios de aplicación y eventos de integración.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — Profiles Interfaces REST](./assets/md-images-chapter4/profiles-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores, recursos y transformadores utilizados para crear, consultar y actualizar perfiles empresariales.
+**Descripción:** Detalla los controladores, contratos HTTP, recursos y transformadores utilizados para crear, consultar y actualizar perfiles empresariales, así como consultar y marcar notificaciones como leídas.
 
 #### D.3. Interfaces Events
 
 ![Class Diagram — Profiles Interfaces Events](./assets/md-images-chapter4/profiles-interfaces-events.png)
 
-**Descripción:** Presenta los eventos expuestos por Profiles para comunicar cambios relevantes en la información empresarial.
+**Descripción:** Presenta los eventos de creación y actualización de perfiles empresariales, los event handlers responsables de generar notificaciones internas y los mecanismos de publicación de eventos de integración posteriores a la confirmación de las transacciones.
 
 ## 4.8. Database Design
 
