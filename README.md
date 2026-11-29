@@ -5558,23 +5558,11 @@ Para organizar y supervisar el avance de estas actividades se utilizó Trello, m
 
 #### Evidencias del Sprint Backlog 4
 
-Las siguientes capturas muestran la organización del Sprint Backlog 3, sus Technical Stories y el estado de avance de las actividades registradas por el equipo.
+Las siguientes capturas muestran la organización del Sprint Backlog 4, sus Technical Stories y el estado de avance de las actividades registradas por el equipo.
 
-![Vista general del Sprint Backlog 3](assets/images/sprint-3/trello/trello-sprint3-1.png)
+![Vista general del Sprint Backlog 4](assets/images/sprint-3/trello/trello-sprint4.png)
 
-*Figura 1. Vista general del tablero Trello correspondiente al Sprint 4 de MaquiGest.*
-
-![Actividades de alquileres y mantenimiento](assets/images/sprint-3/trello/trello-sprint3-2.png)
-
-*Figura 2. Evidencia de las actividades técnicas relacionadas con alquileres, entregas, devoluciones y mantenimiento.*
-
-![Actividades de backend e infraestructura](assets/images/sprint-3/trello/trello-sprint3-3.png)
-
-*Figura 3. Evidencia de las actividades relacionadas con autenticación, persistencia, validaciones y servicios REST.*
-
-![Actividades de documentación y perfiles](assets/images/sprint-3/trello/trello-sprint3-4.png)
-
-*Figura 4. Evidencia de las actividades de documentación OpenAPI, gestión de perfiles y respuestas HTTP.*
+LINK TRELLO: https://trello.com/invite/b/6a04356ecc66435e7498a638/ATTIa5ba3c43f65f4c50ffc05c6ccd764b098482BFD5/sprint-backlog-4
 
 #### Sprint Backlog 4 Task Distribution
 
@@ -6414,6 +6402,7 @@ En este anexo se consolidan los principales recursos digitales utilizados para e
 | **Swagger UI — Producción** | Interfaz de documentación interactiva de los endpoints expuestos en producción. | [Ver Swagger UI](https://site--maquigest-backend--g7m4csgtks6m.code.run/swagger-ui/index.html) |
 | **UX/UI Design** | Archivo de Figma utilizado para la elaboración de wireframes, mock-ups y demás artefactos de diseño correspondientes al Landing Page y a la Web Application de MaquiGest. | [Ver UX/UI Design](https://www.figma.com/design/McIMjVZJcJU2rWnDmTpzkx/Untitled?node-id=0-1&t=vd5Q8XMWxgOIY0yD-1) <br/><br/> [Ver Web Applications Prototyping](https://www.figma.com/design/f9SPJMQHRhr2hgH4k9Pkvu/MaquiGest-%E2%80%94-Editable-Mockups---Design-System?node-id=12-18&t=hPHwtzwSGYv7SSup-1) |
 | **Netlify — Panel de despliegues** | Historial de despliegues y gestión en Netlify. | [Ver Panel Netlify](https://app.netlify.com/projects/maquigest-cleancode/deploys) |
+| **Trello sprint 4** | Trello del sprint backlog 4 | [Ver Project Report](https://trello.com/invite/b/6a04356ecc66435e7498a638/ATTIa5ba3c43f65f4c50ffc05c6ccd764b098482BFD5/sprint-backlog-4) |
 
 ## Anexo C. Videos del proyecto
 
