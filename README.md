@@ -5510,7 +5510,7 @@ A continuación, se presenta la tabla resumen del Sprint Planning 4:
 
 | Campo | Descripción |
 | :--- | :--- |
-| **Sprint #** | Sprint 3 |
+| **Sprint #** | Sprint 4 |
 | **Sprint Planning Background** | |
 | Date | 2026-11-27 |
 | Time | 05:00 PM |
@@ -5521,7 +5521,7 @@ A continuación, se presenta la tabla resumen del Sprint Planning 4:
 | Sprint 3 Retrospective Summary | El equipo identificó como fortaleza la integración progresiva entre frontend, backend y documentación técnica. Como oportunidad de mejora, se reconoció la necesidad de reforzar la trazabilidad del Sprint Backlog, normalizar los estados de tareas, completar evidencias de despliegue y cerrar la consistencia entre landing page, Web Application y API pública. |
 | **Sprint Goal & User Stories** | |
 | Sprint 4 Goal | **Nuestro enfoque está en** ofrecer una experiencia más completa y confiable para los potenciales clientes y usuarios actuales de nuestro producto, permitiéndoles comprender el valor del producto, explorar las soluciones disponibles, solicitar una demostración, gestionar su plan, recuperar el acceso a su cuenta y monitorear información clave sobre sus sedes conectadas.<br><br>**Creemos que esto proporcionará** una mayor confianza, claridad y autonomía a usuarios residenciales, profesionales de infraestructura y responsables de toma de decisiones interesados en prevenir incidentes por fugas de agua y gas. Este Sprint introduce valor de negocio al hacer que nuestro producto sea más fácil de evaluar, más fácil de adoptar y más útil para usuarios que necesitan visibilidad sobre sus espacios monitoreados y sus opciones de servicio.<br><br>**Esto se confirmará cuando** Esto se confirmará cuando los visitantes puedan revisar la información pública del producto, comprender los planes y soluciones disponibles, solicitar una demostración, y cuando los usuarios registrados puedan recuperar el acceso a su cuenta, cambiar de plan, filtrar información por sede y visualizar un resumen general de su entorno monitoreado.|
-| Sprint 4 Velocity | 86 Story Points completados en `develop` al corte documentado del Sprint 3, con 8 Story Points en progreso. Esta cifra representa el avance observado; la capacidad estimada inicialmente para el Sprint no consta por separado en el registro disponible. |
+| Sprint 4 Velocity | 86 Story Points completados en `develop` al corte documentado del Sprint 4, con 8 Story Points en progreso. Esta cifra representa el avance observado; la capacidad estimada inicialmente para el Sprint no consta por separado en el registro disponible. |
 | Sum of Story Points | 94 Story Points registrados para el Sprint 4. |
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
@@ -5538,8 +5538,8 @@ A continuación, se presenta la Matriz LACX (Leader/Collaborator) que detalla la
 
 En esta etapa final, el equipo aplicó las correcciones y actualizaciones pendientes para alinear la documentación con el sistema desplegado:
 
-* **James:** Lideró la resolución de incidencias de integración entre el backend y la Web Application, verificó los despliegues (Northflank, Vercel y Netlify) y subsanó observaciones en la documentación del Sprint 3 y los videos finales.
-* **Bruno:** Corrigió el *Event Storming*, actualizó las *User Stories* y el *Product Backlog* del Sprint 2, y completó las evaluaciones heurísticas y evidencias del Sprint 3.
+* **James:** Lideró la resolución de incidencias de integración entre el backend y la Web Application, verificó los despliegues (Northflank, Vercel y Netlify) y subsanó observaciones en la documentación del Sprint 4 y los videos finales.
+* **Bruno:** Corrigió el *Event Storming*, actualizó las *User Stories* y el *Product Backlog* del Sprint 3, y completó las evaluaciones heurísticas y evidencias del Sprint 4.
 * **Carlos:** Actualizó los diagramas C4, de clases y de componentes para reflejar el código final, además de corregir el diseño de la base de datos MySQL.
 
 Con estos ajustes, se subsanaron las observaciones previas y se consolidó la entrega final de nuestro producto.
@@ -5562,7 +5562,7 @@ Las siguientes capturas muestran la organización del Sprint Backlog 3, sus Tech
 
 ![Vista general del Sprint Backlog 3](assets/images/sprint-3/trello/trello-sprint3-1.png)
 
-*Figura 1. Vista general del tablero Trello correspondiente al Sprint 3 de MaquiGest.*
+*Figura 1. Vista general del tablero Trello correspondiente al Sprint 4 de MaquiGest.*
 
 ![Actividades de alquileres y mantenimiento](assets/images/sprint-3/trello/trello-sprint3-2.png)
 
@@ -5637,7 +5637,7 @@ La bandeja unificada permitirá consultar las notificaciones del usuario autenti
 
 ### 5.2.4.4. Development Evidence for Sprint Review
 
-Durante el Sprint 4, el equipo CleanCode realizó un repaso y una corrección integral del trabajo ejecutado en el Sprint 3 sobre MaquiGest, con el objetivo de depurar deudas técnicas, estabilizar la integración entre el backend (Java 27, Spring Boot 4.1.2, Spring Security, Spring Data JPA y MySQL) y la Web Application en Angular, y reforzar la disciplina de DDD, CQRS, contratos entre Bounded Contexts y GitFlow en Git y GitHub.
+Durante el Sprint 4, el equipo CleanCode realizó un repaso y una corrección integral del trabajo ejecutado en el Sprint 4 sobre MaquiGest, con el objetivo de depurar deudas técnicas, estabilizar la integración entre el backend (Java 27, Spring Boot 4.1.2, Spring Security, Spring Data JPA y MySQL) y la Web Application en Angular, y reforzar la disciplina de DDD, CQRS, contratos entre Bounded Contexts y GitFlow en Git y GitHub.
 
 #### Repositorios utilizados
 
@@ -5674,7 +5674,7 @@ Agregamos notifacaiones aggregate a los boundend context existentes que requiere
 
 #### Git Commit Evidence
 
-La siguiente tabla presenta una selección representativa de los commits registrados durante el desarrollo e integración del Sprint 3. Se incluyen los identificadores, las ramas asociadas, los mensajes originales, el contenido del cuerpo cuando existe y sus respectivas fechas.
+La siguiente tabla presenta una selección representativa de los commits registrados durante el desarrollo e integración del Sprint 4. Se incluyen los identificadores, las ramas asociadas, los mensajes originales, el contenido del cuerpo cuando existe y sus respectivas fechas.
 
 Los mensajes de commit se mantienen en su idioma original para preservar la trazabilidad con GitHub.
 
@@ -5804,7 +5804,7 @@ Los mensajes de commit se mantienen en su idioma original para preservar la traz
 | maquigest-webapp | main | [29691f2](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/29691f2) | Merge branch 'feature/architecture-refinement' into develop | Sin cuerpo de commit. | 2026-11-25 |
 | maquigest-webapp | main | [679f288](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/679f288) | Merge final architecture refinement into main | Sin cuerpo de commit. | 2026-11-25 |
 
-La selección presentada permite identificar los principales cambios técnicos realizados durante el Sprint 3, desde la configuración inicial de los servicios hasta la integración y publicación de las versiones correspondientes.
+La selección presentada permite identificar los principales cambios técnicos realizados durante el Sprint 4, desde la configuración inicial de los servicios hasta la integración y publicación de las versiones correspondientes.
 
 Los commits de integración y Merge Pull Requests no deben interpretarse como aportes individuales equivalentes a los commits originales de desarrollo. La autoría puede consultarse directamente en GitHub.[cite: 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
 
@@ -5831,9 +5831,9 @@ Las evidencias de desarrollo del **Sprint 4** permiten vincular las funcionalida
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
-Durante el Sprint 3 se implementaron los principales procesos de MaquiGest sobre el nuevo RESTful Web Service. La evidencia de ejecución debe demostrar la comunicación entre la Web Application, el backend Spring Boot y la base de datos MySQL.
+Durante el Sprint 4 se implementaron los principales procesos de MaquiGest sobre el nuevo RESTful Web Service. La evidencia de ejecución debe demostrar la comunicación entre la Web Application, el backend Spring Boot y la base de datos MySQL.
 
-A continuación, se describen los escenarios que forman parte de la revisión del Sprint 3.
+A continuación, se describen los escenarios que forman parte de la revisión del Sprint 4.
 
 1. **Landing Page y Acceso a la Plataforma:** Desde el sitio público de MaquiGest, los visitantes pueden consultar la propuesta de valor y hacer clic en el botón *"Ir a la aplicación"* para redirigirse al portal de autenticación.
 
@@ -5864,13 +5864,11 @@ A continuación, se describen los escenarios que forman parte de la revisión de
 
 ---
 
-**Execution Evidence Video for Sprint 3 Review:** [Ver video de Execution Evidence Sprint 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCQPSedz_yQTYMZGNFGaxZzAceAU1lmkCiv5WLOBju6EDY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=oHWgfw)
+**Execution Evidence Video for Sprint 4 Review:** [Ver video de Execution Evidence Sprint 4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202111529_upc_edu_pe/IQCQPSedz_yQTYMZGNFGaxZzAceAU1lmkCiv5WLOBju6EDY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=oHWgfw)
 
 ### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
-Durante el Sprint 3, el equipo CleanCode documentó los Web Services REST de MaquiGest Platform, desarrollados con Java 27 y Spring Boot 4.1.2, utilizando Springdoc OpenAPI y Swagger UI. Esta documentación permite consultar métodos HTTP, rutas, parámetros, contratos de solicitud y respuesta, y mecanismos de autenticación.
-
-Los servicios se organizan según los seis Bounded Contexts del backend: IAM, Profiles, Inventory, Rentals, Maintenance y Subscriptions, manteniendo la separación de responsabilidades definida por Domain-Driven Design (DDD).
+Durante el Sprint 4, el equipo CleanCode actualizó los Web Services REST de MaquiGest Platform, desarrollados con Java 27 y Spring Boot 4.1.2, utilizando Springdoc OpenAPI y Swagger UI. Esta documentación permite consultar métodos HTTP, rutas, parámetros, contratos de solicitud y respuesta, y mecanismos de autenticación.
 
 #### Repositorio y documentación de los Web Services
 
@@ -5879,86 +5877,6 @@ Los servicios se organizan según los seis Bounded Contexts del backend: IAM, Pr
 **Swagger UI — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run/swagger-ui/index.html
 
 **OpenAPI Specification — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run/v3/api-docs
-
-#### Documentación de los endpoints REST
-
-Los siguientes cuadros presentan los endpoints implementados, clasificados por Bounded Context. Los modelos de solicitud y respuesta completos se encuentran en Swagger UI.
-
-**IAM — Identity and Access Management**
-
-| HTTP Method | Endpoint | Parameters / Request | Descripción |
-|---|---|---|---|
-| POST | `/api/v1/authentication/sign-up` | Datos de registro de cuenta | Registrar una cuenta de empresa constructora o de alquiler. |
-| POST | `/api/v1/authentication/sign-in` | Correo electrónico y contraseña | Autenticar una cuenta y emitir un JWT. |
-| GET | `/api/v1/authentication/me` | Token del usuario autenticado | Consultar la identidad del usuario autenticado. |
-
-**Profiles — Company Profiles**
-
-| HTTP Method | Endpoint | Parameters / Request | Descripción |
-|---|---|---|---|
-| GET | `/api/v1/profiles` | Solicitud de consulta | Consultar perfiles empresariales. |
-| GET | `/api/v1/profiles/{id}` | Identificador del perfil | Consultar un perfil específico. |
-| POST | `/api/v1/profiles` | Datos del perfil empresarial | Registrar un perfil empresarial. |
-| PUT | `/api/v1/profiles/{id}` | Identificador y datos de actualización | Actualizar un perfil empresarial. |
-
-**Inventory — Equipment Management**
-
-| HTTP Method | Endpoint | Parameters / Request | Descripción |
-|---|---|---|---|
-| GET | `/api/v1/equipment-categories` | Sin parámetros | Consultar categorías de maquinaria. |
-| GET | `/api/v1/equipment` | Parámetros de consulta, cuando corresponda | Consultar equipos registrados. |
-| GET | `/api/v1/equipment/{id}` | Identificador del equipo | Consultar el detalle de un equipo. |
-| POST | `/api/v1/equipment` | Datos del equipo | Registrar maquinaria. |
-| PATCH | `/api/v1/equipment/{id}` | Identificador y datos de actualización | Actualizar información de maquinaria. |
-| DELETE | `/api/v1/equipment/{id}` | Identificador del equipo | Eliminar un equipo según reglas de negocio. |
-| GET | `/api/v1/equipment/{id}/availability` | Identificador y periodo de consulta | Consultar disponibilidad de un equipo. |
-| POST | `/api/v1/equipment/{id}/availability-blocks` | Identificador y periodo de bloqueo | Registrar bloqueo de disponibilidad. |
-| PATCH | `/api/v1/equipment/{id}/operational-status` | Identificador y nuevo estado | Actualizar el estado operativo. |
-
-**Rentals — Rental Management**
-
-| HTTP Method | Endpoint | Parameters / Request | Descripción |
-|---|---|---|---|
-| GET | `/api/v1/rental-requests` | Consulta de solicitudes | Consultar solicitudes de alquiler. |
-| GET | `/api/v1/rental-requests/{id}` | Identificador de solicitud | Consultar el detalle de una solicitud. |
-| POST | `/api/v1/rental-requests` | Datos de la solicitud y periodo | Registrar una solicitud de alquiler. |
-| PATCH | `/api/v1/rental-requests/{id}/period` | Identificador y periodo | Modificar el periodo solicitado. |
-| PUT | `/api/v1/rental-requests/{id}` | Identificador y datos de actualización | Actualizar o procesar una solicitud. |
-| GET | `/api/v1/rentals` | Consulta de alquileres | Consultar alquileres visibles al usuario. |
-| GET | `/api/v1/rentals/{id}` | Identificador de alquiler | Consultar un alquiler específico. |
-| POST | `/api/v1/rentals` | Datos del alquiler | Registrar un alquiler mediante la operación implementada. |
-| PUT | `/api/v1/rentals/{id}` | Identificador y datos de actualización | Actualizar un alquiler mediante la operación implementada. |
-| POST | `/api/v1/deliveries` | Datos de entrega | Registrar la entrega de maquinaria. |
-| GET | `/api/v1/deliveries` | Consulta de entregas | Consultar entregas registradas. |
-| POST | `/api/v1/equipment-returns` | Datos de devolución | Registrar devolución de maquinaria. |
-| GET | `/api/v1/equipment-returns` | Consulta de devoluciones | Consultar devoluciones registradas. |
-
-**Maintenance — Maintenance and Incidents**
-
-| HTTP Method | Endpoint | Parameters / Request | Descripción |
-|---|---|---|---|
-| GET | `/api/v1/incidents` | Consulta de incidencias | Consultar incidencias. |
-| GET | `/api/v1/incidents/{id}` | Identificador de incidencia | Consultar una incidencia. |
-| POST | `/api/v1/incidents` | Equipo y datos de incidencia | Registrar una incidencia. |
-| PATCH | `/api/v1/incidents/{id}` | Identificador y datos de actualización | Actualizar una incidencia. |
-| POST | `/api/v1/incidents/equipment/{equipmentId}/reactivate` | Identificador del equipo | Solicitar reactivación de maquinaria. |
-| GET | `/api/v1/maintenances` | Consulta de mantenimientos | Consultar mantenimientos. |
-| GET | `/api/v1/maintenances/{id}` | Identificador del mantenimiento | Consultar un mantenimiento específico. |
-| POST | `/api/v1/maintenances` | Datos del mantenimiento | Registrar o programar un mantenimiento. |
-| PATCH | `/api/v1/maintenances/{id}` | Identificador y datos de seguimiento | Actualizar el estado y seguimiento del mantenimiento. |
-| GET | `/api/v1/maintenances/{id}/activities` | Identificador del mantenimiento | Consultar actividades del mantenimiento. |
-| GET | `/api/v1/maintenances/equipment/{equipmentId}/history` | Identificador del equipo | Consultar historial de maquinaria. |
-
-**Subscriptions — Subscription Management**
-
-| HTTP Method | Endpoint | Parameters / Request | Descripción |
-|---|---|---|---|
-| GET | `/api/v1/subscription-plans` | Consulta de planes | Consultar planes disponibles. |
-| GET | `/api/v1/user-subscriptions` | Consulta de suscripciones | Consultar suscripciones. |
-| GET | `/api/v1/user-subscriptions/{id}` | Identificador de suscripción | Consultar una suscripción específica. |
-| POST | `/api/v1/user-subscriptions` | Datos de suscripción | Registrar una suscripción. |
-| PUT | `/api/v1/user-subscriptions/{id}` | Identificador y datos de actualización | Actualizar una suscripción. |
-| PATCH | `/api/v1/user-subscriptions/{id}/cancel` | Identificador de suscripción | Cancelar una suscripción. |
 
 #### Autenticación y seguridad de los servicios
 
@@ -6008,7 +5926,7 @@ La configuración y actualización de OpenAPI se respaldan mediante los siguient
 
 #### Resultados de la documentación de servicios
 
-Durante el Sprint 3 se documentaron los servicios REST de MaquiGest mediante Springdoc OpenAPI y Swagger UI, organizados por los seis Bounded Contexts del backend.
+Durante el Sprint 4 se corrigieron y actualizaon algunos de los servicios REST de MaquiGest mediante Springdoc OpenAPI y Swagger UI, organizados por los seis Bounded Contexts del backend.
 
 Las evidencias presentadas muestran la interfaz de documentación y dos operaciones ejecutadas contra el entorno desplegado en Northflank: `GET /api/v1/equipment-categories` y `POST /api/v1/authentication/sign-in`, ambas con respuesta HTTP `200 OK`.
 
@@ -6016,7 +5934,7 @@ Los commits vinculados permiten rastrear las configuraciones de OpenAPI realizad
 
 ### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
-Durante el Sprint 3, el equipo CleanCode realizó el despliegue de los componentes de MaquiGest en servicios de alojamiento en la nube. El backend desarrollado con Spring Boot y la base de datos MySQL se alojaron en Northflank; la Web Application desarrollada con Angular se publicó en Vercel; y la Landing Page se publicó en Netlify.
+Durante el Sprint 4, el equipo CleanCode realizó el despliegue actualizado de los componentes de MaquiGest en servicios de alojamiento en la nube. El backend desarrollado con Spring Boot y la base de datos MySQL se alojaron en Northflank; la Web Application desarrollada con Angular se publicó en Vercel; y la Landing Page se publicó en Netlify.
 
 El despliegue del backend se realizó desde la rama `main` del repositorio `maquigest-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `2ce6ff9` se encontraba en estado **Running**, con una instancia operativa.
 
@@ -6059,11 +5977,11 @@ Las evidencias presentadas muestran los componentes de MaquiGest desplegados en 
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
-Durante el Sprint 3, el trabajo de implementación se concentró en el desarrollo y despliegue del RESTful Web Service de MaquiGest, así como en la adaptación de la Web Application para consumir los servicios proporcionados por el backend. Esta iteración permitió integrar la lógica de negocio y la persistencia de datos con los procesos de la aplicación frontend.
+Durante el Sprint 4, el trabajo de implementación se concentró en la actualización, corrección y despliegue del RESTful Web Service de MaquiGest, así como en la adaptación de la Web Application para consumir los servicios proporcionados por el backend. Esta iteración permitió integrar la lógica de negocio y la persistencia de datos con los procesos de la aplicación frontend.
 
 Git y GitHub fueron utilizados como herramientas principales para administrar el código fuente, coordinar el desarrollo de las funcionalidades y registrar las contribuciones realizadas durante la iteración. El trabajo se organizó mediante ramas feature destinadas a funcionalidades específicas, las cuales fueron integradas en la rama `develop` para consolidar los avances de ambos repositorios.
 
-En el repositorio `maquigest-platform` se utilizaron ramas independientes para desarrollar e integrar los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios REST, la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización, la persistencia mediante JPA y MySQL, la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI.
+En el repositorio `maquigest-platform` se utilizaron ramas independientes para actualizar y corregir los componentes de configuración, Shared, IAM, Inventory, Subscriptions, Rentals, Profiles y Maintenance. Estas actividades comprendieron la exposición de servicios REST, la gestión de perfiles empresariales, la administración de maquinaria y su disponibilidad, las solicitudes y operaciones de alquiler, el mantenimiento y las incidencias, las suscripciones, la autenticación y autorización, la persistencia mediante JPA y MySQL, la validación de solicitudes, la gestión de errores HTTP y la documentación mediante OpenAPI.
 
 Por otro lado, en el repositorio `maquigest-webapp` se realizaron modificaciones para adaptar la aplicación frontend a los servicios del backend. Entre las actividades desarrolladas se encontraron el retiro de la Fake API, la implementación del historial de maquinaria y la adaptación de los procesos de Inventory, Rentals y Maintenance para alinearlos con los contratos y operaciones expuestos por el backend.
 
@@ -6073,32 +5991,32 @@ Las contribuciones realizadas por los integrantes pueden observarse mediante las
 
 GitHub Contributors permite visualizar la participación de los integrantes del equipo en el repositorio `maquigest-platform`.
 
-La distribución de commits registrada para el Sprint 3 fue la siguiente:
+La distribución de commits registrada para el Sprint 4 fue la siguiente:
 
 | **Team Member**                | **GitHub Username** | **Commits** |
 | ------------------------------ | ------------------- | ----------: |
-| James Caleb Delgado Perez      | `JAmsy06`           | 30          |
-| Bruno Rodrigo Montalvo Vasquez | `TartaroZ`          | 29          |
-| Carlos Augusto Paredes Chávez  | `CarlossUPC`        | 24          |
-| **Total**                      |                     | **73**     |
+| James Caleb Delgado Perez      | `JAmsy06`           | 69          |
+| Bruno Rodrigo Montalvo Vasquez | `TartaroZ`          | 23          |
+| Carlos Augusto Paredes Chávez  | `CarlossUPC`        | 16          |
+| **Total**                      |                     | **108**     |
 
 Las estadísticas permiten observar la participación de los cuatro integrantes en el desarrollo del backend de MaquiGest. Las contribuciones estuvieron relacionadas con la implementación de los módulos principales, la integración de los servicios REST y los componentes técnicos necesarios para el funcionamiento de la plataforma.
 
 <p align="center">
-  <img src="./assets/md-images-chapter5/teamcolabo6.png"
-       alt="MaquiGest Sprint 2 Collaboration Evidence - GitHub Contributors"
+  <img src="./assets/md-images-chapter5/teamcolabo8.png"
+       alt="MaquiGest Sprint 4 Collaboration Evidence - GitHub Contributors"
        width="90%">
 </p>
 
 ##### Commit Activity
 
 <p align="center">
-  <img src="./assets/md-images-chapter5/teamcolabo7.png"
-       alt="MaquiGest Sprint 2 Collaboration Evidence - Commit Activity"
+  <img src="./assets/md-images-chapter5/teamcolabo9.png"
+       alt="MaquiGest Sprint 4 Collaboration Evidence - Commit Activity"
        width="90%">
 </p>
 
-La sección de estadísticas de GitHub permite observar también la actividad general de commits realizada sobre el repositorio `maquigest-platform` durante el Sprint 3.
+La sección de estadísticas de GitHub permite observar también la actividad general de commits realizada sobre el repositorio `maquigest-platform` durante el Sprint 4.
 
 La actividad registrada corresponde principalmente al desarrollo de la infraestructura backend, la implementación de los módulos de negocio, la configuración de la persistencia, la seguridad y la exposición de los servicios REST.
 
@@ -6106,7 +6024,7 @@ En conjunto, las contribuciones realizadas durante esta iteración permitieron d
 
 Por otro lado, los cambios realizados en `maquigest-webapp` permitieron adaptar la aplicación frontend para consumir los servicios implementados, retirando la Fake API y alineando los procesos de Inventory, Rentals y Maintenance con los contratos del backend.
 
-La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 3 y evidencia el trabajo colaborativo del equipo en la implementación, integración y despliegue del backend de MaquiGest.
+La actividad registrada en GitHub proporciona trazabilidad de las contribuciones realizadas durante el Sprint 4 y evidencia el trabajo colaborativo del equipo en la implementación, integración y despliegue del backend de MaquiGest.
 
 ## 5.3. Validation Interviews.
 ### 5.3.1. Diseño de Entrevistas.
