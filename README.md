@@ -2961,11 +2961,11 @@ MaquiGest también mantiene comunicación con servicios externos necesarios para
 
 ### 4.6.3. Software Architecture Container Diagram
 
-The Software Architecture Container Diagram presents the main containers that compose the MaquiGest platform and the technologies used to implement them.
+El Diagrama de Contenedores de la Arquitectura de Software presenta los principales contenedores que componen la plataforma MaquiGest y las tecnologías utilizadas para implementarlos.
 
-MaquiGest is composed of a public **Landing Page**, a **Single Page Application**, a **RESTful API**, and a **MySQL Database**. The Landing Page provides public information about the platform, while the Single Page Application allows authenticated users to interact with the main business capabilities. The RESTful API exposes the application services and manages access to persistent data.
+MaquiGest está compuesta por una **Landing Page** pública, una **Single Page Application**, una **RESTful API** y una **Base de Datos MySQL**. La Landing Page brinda información pública sobre la plataforma, mientras que la Single Page Application permite a los usuarios autenticados interactuar con las principales funcionalidades del negocio. La RESTful API expone los servicios de la aplicación y gestiona el acceso a los datos persistentes.
 
-Additionally, the RESTful API communicates with external services such as **Google Maps Platform** for geolocation capabilities, **Stripe** for subscription payment processing, and **SendGrid** for transactional email delivery.
+Además, la RESTful API se comunica con servicios externos como **Stripe** para el procesamiento de pagos de suscripciones y **SendGrid** para el envío de correos electrónicos transaccionales.
 
 <p align="center">
   <img src="./assets/plantuml/chapter-4/c4/container/maquigest-c4-container-diagram.png"
@@ -5020,22 +5020,22 @@ La tabla mantiene las columnas solicitadas en el enunciado oficial del proyecto.
 | TS01 | Exposición de servicios REST | T3-02 | Publicar y verificar endpoints | Habilitar los endpoints de los módulos y comprobar que respondan mediante HTTP. | 6 | Delgado Perez, James Caleb | Done |
 | TS02 | Gestión de perfiles empresariales | T3-03 | Implementar operaciones de perfiles | Desarrollar los servicios para registrar y actualizar la información de los perfiles empresariales. | 7 | Montalvo Vasquez, Bruno Rodrigo | Done |
 | TS02 | Gestión de perfiles empresariales | T3-04 | Implementar consultas de perfiles | Permitir consultar los perfiles empresariales mediante los criterios requeridos por la aplicación. | 7 | Montalvo Vasquez, Bruno Rodrigo | Done |
-| TS03 | Gestión de maquinaria | T3-05 | Implementar registro y actualización de equipos | Desarrollar las operaciones para registrar maquinaria y modificar su información. | 10 | Manosalva Tovar, Miroslav Oscar | Done |
-| TS03 | Gestión de maquinaria | T3-06 | Implementar consulta y eliminación de equipos | Desarrollar las operaciones para consultar los equipos registrados y eliminarlos cuando corresponda. | 10 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS03 | Gestión de maquinaria | T3-05 | Implementar registro y actualización de equipos | Desarrollar las operaciones para registrar maquinaria y modificar su información. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS03 | Gestión de maquinaria | T3-06 | Implementar consulta y eliminación de equipos | Desarrollar las operaciones para consultar los equipos registrados y eliminarlos cuando corresponda. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
 | TS04 | Disponibilidad de maquinaria | T3-07 | Implementar consulta de disponibilidad | Desarrollar la operación que permite consultar la disponibilidad de una maquinaria. | 6 | Manosalva Tovar, Miroslav Oscar | Done |
 | TS04 | Disponibilidad de maquinaria | T3-08 | Validar periodos y bloqueos | Incorporar las validaciones necesarias para evaluar la disponibilidad durante un periodo solicitado. | 6 | Manosalva Tovar, Miroslav Oscar | Done |
-| TS05 | Solicitudes de alquiler | T3-09 | Implementar registro de solicitudes | Desarrollar la operación para registrar una nueva solicitud de alquiler. | 10 | Paredes Chávez, Carlos Augusto | Done |
-| TS05 | Solicitudes de alquiler | T3-10 | Implementar consulta y gestión de solicitudes | Permitir consultar solicitudes y ejecutar las operaciones de gestión correspondientes. | 10 | Paredes Chávez, Carlos Augusto | Done |
-| TS06 | Reservas y estados de alquiler | T3-11 | Implementar gestión de reservas | Desarrollar las operaciones necesarias para reservar maquinaria durante un periodo. | 9 | Paredes Chávez, Carlos Augusto | Done |
-| TS06 | Reservas y estados de alquiler | T3-12 | Implementar transiciones de estado | Incorporar las reglas para actualizar los estados de las operaciones de alquiler. | 9 | Paredes Chávez, Carlos Augusto | Done |
+| TS05 | Solicitudes de alquiler | T3-09 | Implementar registro de solicitudes | Desarrollar la operación para registrar una nueva solicitud de alquiler. | 8 | Paredes Chávez, Carlos Augusto | Done |
+| TS05 | Solicitudes de alquiler | T3-10 | Implementar consulta y gestión de solicitudes | Permitir consultar solicitudes y ejecutar las operaciones de gestión correspondientes. | 8 | Paredes Chávez, Carlos Augusto | Done |
+| TS06 | Reservas y estados de alquiler | T3-11 | Implementar gestión de reservas | Desarrollar las operaciones necesarias para reservar maquinaria durante un periodo. | 8 | Paredes Chávez, Carlos Augusto | Done |
+| TS06 | Reservas y estados de alquiler | T3-12 | Implementar transiciones de estado | Incorporar las reglas para actualizar los estados de las operaciones de alquiler. | 8 | Paredes Chávez, Carlos Augusto | Done |
 | TS07 | Entregas y devoluciones | T3-13 | Implementar registro de entregas | Desarrollar la operación para registrar la entrega de maquinaria asociada a un alquiler. | 8 | Paredes Chávez, Carlos Augusto | Done |
 | TS07 | Entregas y devoluciones | T3-14 | Implementar registro de devoluciones | Desarrollar la operación para registrar la devolución y actualizar la información del alquiler. | 8 | Paredes Chávez, Carlos Augusto | Done |
-| TS08 | Mantenimiento e incidencias | T3-15 | Implementar registro de mantenimientos | Desarrollar las operaciones para registrar y actualizar intervenciones de mantenimiento. | 12 | Paredes Chávez, Carlos Augusto | Done |
-| TS08 | Mantenimiento e incidencias | T3-16 | Implementar gestión de incidencias e historial | Permitir registrar incidencias y consultar la información histórica relacionada con los equipos. | 12 | Paredes Chávez, Carlos Augusto | Done |
+| TS08 | Mantenimiento e incidencias | T3-15 | Implementar registro de mantenimientos | Desarrollar las operaciones para registrar y actualizar intervenciones de mantenimiento. | 8 | Paredes Chávez, Carlos Augusto | Done |
+| TS08 | Mantenimiento e incidencias | T3-16 | Implementar gestión de incidencias e historial | Permitir registrar incidencias y consultar la información histórica relacionada con los equipos. | 8 | Paredes Chávez, Carlos Augusto | Done |
 | TS09 | Planes y suscripciones | T3-17 | Implementar consulta de planes | Desarrollar el servicio para consultar los planes de suscripción disponibles. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
 | TS09 | Planes y suscripciones | T3-18 | Implementar gestión de suscripciones | Desarrollar las operaciones para crear, modificar y cancelar suscripciones de usuarios. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
-| TS10 | Autenticación y autorización | T3-19 | Implementar registro e inicio de sesión | Desarrollar los servicios de registro de usuario y autenticación de credenciales. | 10 | Montalvo Vasquez, Bruno Rodrigo | Done |
-| TS10 | Autenticación y autorización | T3-20 | Configurar JWT y control de acceso | Incorporar la generación y validación de tokens JWT y las restricciones de acceso a los recursos. | 10 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| TS10 | Autenticación y autorización | T3-19 | Implementar registro e inicio de sesión | Desarrollar los servicios de registro de usuario y autenticación de credenciales. | 8 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| TS10 | Autenticación y autorización | T3-20 | Configurar JWT y control de acceso | Incorporar la generación y validación de tokens JWT y las restricciones de acceso a los recursos. | 8 | Montalvo Vasquez, Bruno Rodrigo | Done |
 | TS11 | Notificaciones transaccionales | T3-21 | Configurar conexión con SendGrid | Preparar la configuración necesaria para conectar MaquiGest con el servicio externo SendGrid. | 6 | Sin asignación confirmada | To-Do |
 | TS11 | Notificaciones transaccionales | T3-22 | Implementar envío de correos transaccionales | Desarrollar el mecanismo de envío y manejo de errores para las notificaciones por correo. | 6 | Sin asignación confirmada | To-Do |
 | TS12 | Persistencia de información | T3-23 | Configurar entidades y mapeos JPA | Definir las entidades de persistencia y sus correspondencias con la información del dominio. | 10 | Delgado Perez, James Caleb | Done |
@@ -5055,17 +5055,15 @@ El estado registrado en las evidencias del tablero Trello permite identificar el
 
 | Status | Cantidad de tareas | Porcentaje |
 |---|---:|---:|
-| To-Do | 2 | 12,5 % |
+| To-Do | 4 | 12,5 % |
 | In-Progress | 0 | 0 % |
 | Review | 0 | 0 % |
-| Done | 30 | 87,5 % |
+| Done | 28 | 87,5 % |
 | **Total** | **32** | **100 %** |
 
-De acuerdo con estos registros, 14 de las 16 Technical Stories se encontraban en estado Done, lo que representa un avance del 87,5 % respecto al número total de tarjetas del Sprint Backlog.
+La estimación referencial total se mantiene en 254 horas: 226 horas corresponden a tareas asociadas con Technical Stories marcadas como Done y 28 horas a tareas asociadas con Technical Stories pendientes. Estas cifras representan estimaciones de esfuerzo y no horas efectivamente registradas.
 
-La estimación referencial propuesta para las 16 actividades equivale a 254 horas, distribuidas en 226 horas correspondientes a tareas marcadas como Done y 28 horas correspondientes a tareas pendientes. Estas cifras representan estimaciones de esfuerzo y no horas efectivamente registradas.
-
-Las actividades finalizadas abarcan la exposición de servicios REST, gestión de perfiles, inventario de maquinaria, solicitudes de alquiler, entregas, devoluciones, mantenimiento, suscripciones, autenticación, persistencia y documentación OpenAPI.
+Las actividades finalizadas abarcan la exposición de servicios REST, gestión de perfiles, inventario y disponibilidad de maquinaria, solicitudes y reservas de alquiler, entregas y devoluciones, mantenimiento, suscripciones, autenticación, persistencia, validaciones, gestión de errores y documentación de servicios.
 
 Por otro lado, se identificaron dos actividades que permanecían pendientes al momento del registro:
 
@@ -5552,7 +5550,7 @@ Durante el Sprint 4, el equipo CleanCode orientó sus actividades al desarrollo 
 
 La planificación comprendió la implementación de servicios para autenticación, perfiles empresariales, gestión de maquinaria, disponibilidad, solicitudes de alquiler, entregas, devoluciones, mantenimiento, incidencias y suscripciones. Asimismo, se contemplaron actividades relacionadas con la persistencia de datos, validación de solicitudes, gestión de respuestas HTTP y documentación OpenAPI.
 
-Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Spring Backlog 3 - MaquiGest**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
+Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Spring Backlog 4 - MaquiGest**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
 
 **Sprint Goal:** Corregir y actualizar los servicios principales del backend de MaquiGest con la Web Application y la base de datos MySQL, permitiendo la ejecución de operaciones reales mediante endpoints REST y reduciendo la dependencia de los servicios simulados.
 
@@ -5578,60 +5576,64 @@ Las siguientes capturas muestran la organización del Sprint Backlog 3, sus Tech
 
 *Figura 4. Evidencia de las actividades de documentación OpenAPI, gestión de perfiles y respuestas HTTP.*
 
-#### Sprint Backlog 3 Task Distribution
+#### Sprint Backlog 4 Task Distribution
 
-La distribución del trabajo se organizó mediante 16 Technical Stories, identificadas desde TS01 hasta TS16. Estas actividades representan funcionalidades y tareas técnicas necesarias para la implementación de los servicios principales de MaquiGest.
+El Sprint 4 se enfoca en la implementación de la gestión de notificaciones de MaquiGest, correspondiente a la épica EP09 – Gestión de notificaciones. El trabajo considera las historias de usuario US36–US42 y la Technical Story TS11, relacionada con la integración de SendGrid para el envío de correos transaccionales.
 
-La tabla mantiene las columnas solicitadas en el enunciado oficial del proyecto. Los estados proceden de las capturas del tablero Trello. Las estimaciones en horas son propuestas retrospectivas y los responsables son asignaciones sugeridas a partir de los historiales Git; ambos datos requieren confirmación del equipo, pues no están acreditados como registros originales de planificación.
+Siguiendo la organización utilizada en el Sprint 2, cada historia se descompone en tareas concretas que permiten identificar las actividades necesarias para implementar, integrar y validar sus funcionalidades. Las estimaciones en horas son propuestas de planificación y los responsables son asignaciones sugeridas para distribuir el trabajo entre los integrantes disponibles.
 
-| Sprint # | Sprint 3 |
+| Sprint # | Sprint 4 |
 |---|---|
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
-|---|---|---|---|---|---:|---|---|
-| TS01 | Exposición de servicios REST | TS01 | Exponer API REST de MaquiGest | Configurar la infraestructura necesaria para publicar los servicios REST de los módulos de la plataforma. | 12 | James Caleb | Done |
-| TS02 | Gestión de perfiles empresariales | TS02 | Implementar servicios REST de perfiles | Desarrollar operaciones para registrar, consultar y administrar la información de las empresas. | 14 | Bruno | Done |
-| TS03 | Gestión de maquinaria | TS03 | Implementar servicios REST de maquinaria | Desarrollar operaciones para registrar, consultar, actualizar y administrar equipos de construcción. | 20 | Miroslav | Done |
-| TS04 | Disponibilidad de maquinaria | TS04 | Consultar disponibilidad de equipos | Implementar consultas y validaciones de disponibilidad relacionadas con las operaciones de alquiler. | 12 | Miroslav | Done |
-| TS05 | Solicitudes de alquiler | TS05 | Gestionar solicitudes de alquiler | Implementar operaciones para registrar, consultar y gestionar solicitudes de alquiler de equipos. | 20 | CarlossUPC | Done |
-| TS06 | Reservas y estados de alquiler | TS06 | Gestionar reservas y estados | Desarrollar operaciones para administrar las reservas y las transiciones de estado durante el alquiler. | 18 | CarlossUPC | Done |
-| TS07 | Entregas y devoluciones | TS07 | Gestionar entregas y devoluciones | Implementar operaciones para registrar la entrega y devolución de maquinaria, considerando las reglas del ciclo de alquiler. | 16 | CarlossUPC | Done |
-| TS08 | Mantenimiento e incidencias | TS08 | Implementar servicios de mantenimiento | Desarrollar operaciones para registrar incidencias, gestionar mantenimientos y consultar el historial correspondiente. | 24 | CarlossUPC | Done |
-| TS09 | Planes y suscripciones | TS09 | Implementar servicios de suscripciones | Desarrollar operaciones para consultar planes y gestionar el ciclo de vida de las suscripciones. | 16 | Miroslav | Done |
-| TS10 | Autenticación y autorización | TS10 | Implementar autenticación y seguridad | Desarrollar el registro e inicio de sesión, la autenticación JWT y las restricciones de acceso correspondientes. | 20 | Bruno | Done |
-| TS11 | Notificaciones transaccionales | TS11 | Integrar SendGrid | Integrar un servicio externo para el envío de notificaciones transaccionales relacionadas con las operaciones de MaquiGest. | 12 | Sin asignación confirmada | To-Do |
-| TS12 | Persistencia de información | TS12 | Implementar persistencia JPA y MySQL | Configurar entidades de persistencia, repositorios y adaptadores para almacenar información del dominio. | 20 | James Caleb | Done |
-| TS13 | Validación de solicitudes | TS13 | Validar requests de la API REST | Incorporar validaciones para los datos recibidos por los endpoints y controlar solicitudes incorrectas. | 12 | James Caleb | Done |
-| TS14 | Gestión de errores HTTP | TS14 | Estandarizar respuestas y errores | Implementar respuestas HTTP apropiadas y mecanismos de gestión de excepciones. | 12 | James Caleb | Done |
-| TS15 | Documentación de servicios | TS15 | Documentar API mediante OpenAPI | Configurar Springdoc OpenAPI y Swagger UI para documentar los recursos REST disponibles. | 10 | James Caleb | Done |
-| TS16 | Servicios de mapas | TS16 | Integrar servicios de mapas | Incorporar servicios geográficos externos para apoyar los procesos de entrega y devolución de maquinaria. | 16 | Sin asignación confirmada | To-Do |
+| :---: | :--- | :---: | :--- | :--- | :---: | :--- | :---: |
+| US36 | Recibir notificaciones de registro de cuenta | T4-01 | Generar evento de registro exitoso | Identificar la creación correcta de una cuenta y generar la información necesaria para notificar al usuario. | 4 | Delgado Perez, James Caleb | To-Do |
+| US36 | Recibir notificaciones de registro de cuenta | T4-02 | Preparar contenido de confirmación de cuenta | Construir el contenido del correo de confirmación utilizando los datos del usuario y del registro. | 3 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
+| US36 | Recibir notificaciones de registro de cuenta | T4-03 | Controlar errores del proceso de notificación | Evitar el envío de confirmaciones cuando el registro sea rechazado y registrar los errores de envío sin revertir la creación de la cuenta. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
+| US37 | Recibir notificaciones de gestión de perfil | T4-04 | Detectar actualización exitosa del perfil | Identificar cuándo los cambios del perfil han sido guardados correctamente para iniciar la notificación. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
+| US37 | Recibir notificaciones de gestión de perfil | T4-05 | Construir notificación de actualización de perfil | Preparar el contenido del aviso con información sobre la actualización realizada. | 3 | Daga Chávez, Joaquín Leonardo | To-Do |
+| US37 | Recibir notificaciones de gestión de perfil | T4-06 | Gestionar fallos y operaciones rechazadas | Evitar avisos de éxito ante actualizaciones rechazadas y registrar fallos de envío sin revertir cambios ya guardados. | 4 | Delgado Perez, James Caleb | To-Do |
+| US38 | Recibir notificaciones de gestión de maquinaria | T4-07 | Detectar registro de maquinaria | Identificar el registro correcto de un equipo y obtener los datos necesarios para la notificación. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
+| US38 | Recibir notificaciones de gestión de maquinaria | T4-08 | Detectar cambios de información y estado | Identificar actualizaciones relevantes de los datos o del estado operativo de la maquinaria. | 4 | Delgado Perez, James Caleb | To-Do |
+| US38 | Recibir notificaciones de gestión de maquinaria | T4-09 | Preparar avisos y controlar operaciones fallidas | Construir los avisos para la empresa de alquiler y evitar notificaciones de éxito cuando una operación sea rechazada. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-10 | Notificar nuevas solicitudes de alquiler | Generar el aviso dirigido a la empresa de alquiler cuando se registre correctamente una nueva solicitud. | 4 | Daga Chávez, Joaquín Leonardo | To-Do |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-11 | Notificar confirmación o rechazo de solicitudes | Comunicar a la empresa constructora la decisión registrada sobre su solicitud de alquiler. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-12 | Notificar entregas y devoluciones | Generar avisos para los usuarios involucrados cuando se registre correctamente una entrega o devolución. | 4 | Delgado Perez, James Caleb | To-Do |
+| US39 | Recibir notificaciones del ciclo de alquiler | T4-13 | Controlar errores en avisos del alquiler | Registrar los fallos del servicio de notificaciones sin revertir las operaciones de alquiler completadas. | 3 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
+| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-14 | Notificar mantenimientos registrados o programados | Generar avisos cuando se registre o programe correctamente un mantenimiento. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
+| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-15 | Notificar incidencias registradas | Generar una notificación cuando se registre correctamente una incidencia asociada a una maquinaria. | 3 | Daga Chávez, Joaquín Leonardo | To-Do |
+| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-16 | Notificar cambios de estado | Comunicar los cambios relevantes en el estado de mantenimientos e incidencias. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
+| US40 | Recibir notificaciones de mantenimiento e incidencias | T4-17 | Evitar avisos ante operaciones rechazadas | Verificar que las operaciones fallidas no generen notificaciones que indiquen una ejecución exitosa. | 2 | Delgado Perez, James Caleb | To-Do |
+| US41 | Recibir notificaciones de suscripciones | T4-18 | Notificar activación y cambio de plan | Generar avisos cuando una suscripción se active o cuando el usuario cambie correctamente de plan. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
+| US41 | Recibir notificaciones de suscripciones | T4-19 | Notificar resultados de pago | Comunicar al usuario el resultado exitoso o fallido de una transacción relacionada con su suscripción. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
+| US41 | Recibir notificaciones de suscripciones | T4-20 | Notificar cancelación de suscripción | Enviar la confirmación de cancelación e informar sus efectos al usuario asociado. | 3 | Daga Chávez, Joaquín Leonardo | To-Do |
+| US42 | Consultar bandeja unificada de notificaciones | T4-21 | Implementar consulta de bandeja | Obtener las notificaciones asociadas al usuario autenticado y ordenarlas desde la más reciente. | 5 | Delgado Perez, James Caleb | To-Do |
+| US42 | Consultar bandeja unificada de notificaciones | T4-22 | Implementar detalle de notificación | Permitir consultar el contenido y la información del evento asociado a una notificación seleccionada. | 4 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
+| US42 | Consultar bandeja unificada de notificaciones | T4-23 | Implementar marcado como leído | Incorporar la operación para actualizar el estado de lectura de una notificación del usuario. | 4 | Paredes Chávez, Carlos Augusto | To-Do |
+| US42 | Consultar bandeja unificada de notificaciones | T4-24 | Restringir acceso a notificaciones | Validar que el usuario solo pueda consultar las notificaciones que le pertenecen y mostrar el estado vacío cuando no existan avisos. | 4 | Daga Chávez, Joaquín Leonardo | To-Do |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-25 | Configurar credenciales y cliente SendGrid | Preparar la configuración segura de SendGrid y el componente de comunicación con el proveedor externo. | 4 | Delgado Perez, James Caleb | To-Do |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-26 | Implementar servicio común de envío | Desarrollar un servicio reutilizable para enviar correos transaccionales generados por los módulos de MaquiGest. | 5 | Montalvo Vasquez, Bruno Rodrigo | To-Do |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-27 | Integrar eventos de los módulos con notificaciones | Vincular los eventos relevantes de cuentas, perfiles, maquinaria, alquileres, mantenimiento e incidencias con el servicio de notificaciones. | 6 | Paredes Chávez, Carlos Augusto | To-Do |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-28 | Integrar eventos de suscripción y pagos | Incorporar el envío de avisos relacionados con activaciones, cambios de plan, resultados de pago y cancelaciones, según los eventos disponibles. | 4 | Daga Chávez, Joaquín Leonardo | To-Do |
+| TS11 | Enviar notificaciones transaccionales mediante SendGrid | T4-29 | Registrar errores y probar el envío | Gestionar fallos de SendGrid y verificar que un error de correo no revierta una operación de negocio completada. | 5 | Delgado Perez, James Caleb | To-Do |
 
 #### Seguimiento y resultados del Sprint Backlog
 
-El estado registrado en las evidencias del tablero Trello permite identificar el avance de las 16 Technical Stories planificadas para el Sprint 3.
+El Sprint Backlog 4 comprende las siete historias de usuario de la épica EP09 (US36–US42) y la Technical Story TS11, que proporciona la integración transversal para el envío de correos transaccionales. Estas historias se desglosan en 29 tareas, distribuidas entre cuatro integrantes del equipo
 
 | Status | Cantidad de tareas | Porcentaje |
 |---|---:|---:|
-| To-Do | 2 | 12,5 % |
+| To-Do | 29 | 100 % |
 | In-Progress | 0 | 0 % |
 | Review | 0 | 0 % |
-| Done | 14 | 87,5 % |
-| **Total** | **16** | **100 %** |
+| Done | 0 | 0 % |
+| **Total** | **29** | **100 %** |
 
-De acuerdo con estos registros, 14 de las 16 Technical Stories se encontraban en estado Done, lo que representa un avance del 87,5 % respecto al número total de tarjetas del Sprint Backlog.
+La estimación propuesta para el Sprint 4 asciende a 113 horas. Esta cantidad corresponde a una previsión de esfuerzo para las tareas planificadas y no representa horas efectivamente trabajadas.
 
-La estimación referencial propuesta para las 16 actividades equivale a 254 horas, distribuidas en 226 horas correspondientes a tareas marcadas como Done y 28 horas correspondientes a tareas pendientes. Estas cifras representan estimaciones de esfuerzo y no horas efectivamente registradas.
+La distribución contempla la generación de notificaciones a partir de eventos exitosos, la preparación de los contenidos de los avisos, el tratamiento de errores de envío y la implementación de una bandeja unificada. También incluye la integración con SendGrid para centralizar el envío de correos relacionados con las cuentas, perfiles, maquinaria, alquileres, mantenimiento, incidencias y suscripciones.
 
-Las actividades finalizadas abarcan la exposición de servicios REST, gestión de perfiles, inventario de maquinaria, solicitudes de alquiler, entregas, devoluciones, mantenimiento, suscripciones, autenticación, persistencia y documentación OpenAPI.
-
-Por otro lado, se identificaron dos actividades que permanecían pendientes al momento del registro:
-
-- **TS11 — Integrar SendGrid:** pendiente la integración de un servicio externo de notificaciones transaccionales.
-- **TS16 — Integrar servicios de mapas:** pendiente la integración de servicios geográficos para los procesos de entrega y devolución.
-
-Estas actividades no se consideran funcionalidades implementadas en el presente Sprint.
-
-En conclusión, el Sprint Backlog 3 refleja la priorización del desarrollo de servicios reales y la integración técnica entre los componentes de MaquiGest. El estado de las tareas proporciona trazabilidad del trabajo realizado y permite identificar los requerimientos técnicos que permanecen pendientes para las siguientes iteraciones.
+La bandeja unificada permitirá consultar las notificaciones del usuario autenticado, revisar su detalle, marcarlas como leídas y restringir el acceso a información perteneciente a otros usuarios. Además, las tareas consideran que los errores de envío no deben revertir las operaciones de negocio que ya se hayan completado correctamente.
 
 ### 5.2.4.4. Development Evidence for Sprint Review
 
