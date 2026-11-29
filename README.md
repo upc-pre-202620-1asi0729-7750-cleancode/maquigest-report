@@ -5928,9 +5928,15 @@ Durante el Sprint 4, el equipo CleanCode realizó el despliegue actualizado de l
 
 El despliegue del backend se realizó desde la rama `main` del repositorio `maquigest-platform`. En el panel de Northflank se verificó que la versión correspondiente al commit `2ce6ff9` se encontraba en estado **Running**, con una instancia operativa.
 
+**MaquiGest deployment platform:**
+![Despliegue del platform](assets/images/sprint-3/deployment/deployment-github-bakend.jfif)
+
+**MaquiGest deployment webapp:**
+![Despliegue del webapp](assets/images/sprint-3/deployment/deployment-github-frontend.jfif)
+
 **Backend — Production:** https://site--maquigest-backend--g7m4csgtks6m.code.run
 
-![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/maquigest-backend-northflank.png)
+![Despliegue del backend en Northflank](assets/images/sprint-3/deployment/maquigest-backend-northflank1.png)
 
 *Figura 10. Despliegue del backend MaquiGest Platform en Northflank, desde la rama main, con el servicio en estado Running.*
 
@@ -5950,7 +5956,8 @@ La Web Application de MaquiGest se publicó en Vercel. El panel de despliegue mo
 
 **Web Application — Production:** https://maquigest-webapp-cleancode.vercel.app/
 
-![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/maquigest-webapp-vercel.png)
+![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/maquigest-webapp-vercel1.jfif)
+![Despliegue de la Web Application en Vercel](assets/images/sprint-3/deployment/maquigest-webapp-vercel2.jfif)
 
 *Figura 13. Despliegue de MaquiGest WebApp en Vercel con estado Ready y entorno Production.*
 
