@@ -5512,7 +5512,7 @@ A continuación, se presenta la tabla resumen del Sprint Planning 4:
 | Location | Reunión virtual mediante Discord. |
 | Prepared By | Delgado Perez, James Caleb |
 | Attendees (to planning meeting) | Delgado Perez, James Caleb / Montalvo Vasquez, Bruno Rodrigo / Manosalva Tovar, Miroslav Oscar / Paredes Chavez, Carlos Augusto |
-| Sprint 3 Review Summary | Durante el Sprint 3 se consolidó la arquitectura backend, la documentación OpenAPI, el despliegue en Render y la integración de los bounded contexts principales. Además, se evidenció una primera versión operativa de los servicios RESTful y una Web Application conectada con los flujos centrales del producto. |
+| Sprint 3 Review Summary | Durante el Sprint 3 se consolidó la arquitectura backend, la documentación OpenAPI, el despliegue en Northflank y la integración de los bounded contexts principales. Además, se evidenció una primera versión operativa de los servicios RESTful y una Web Application conectada con los flujos centrales del producto. |
 | Sprint 3 Retrospective Summary | El equipo identificó como fortaleza la integración progresiva entre frontend, backend y documentación técnica. Como oportunidad de mejora, se reconoció la necesidad de reforzar la trazabilidad del Sprint Backlog, normalizar los estados de tareas, completar evidencias de despliegue y cerrar la consistencia entre landing page, Web Application y API pública. |
 | **Sprint Goal & User Stories** | |
 | Sprint 4 Goal | **Nuestro enfoque está en** ofrecer una experiencia más completa y confiable a las empresas de alquiler de maquinaria y construcción que utilizan MaquiGest, mejorando el acceso a la información del producto, la presentación de sus funcionalidades y la gestión de sus operaciones. Para ello, se priorizan las mejoras de la Web Application, la consulta y administración de información relacionada con la maquinaria, la gestión de alquileres y mantenimiento, la recuperación de acceso a las cuentas y la administración de los planes disponibles. **Creemos que esto proporcionará** mayor claridad, organización y facilidad de uso a las empresas y usuarios que necesitan administrar sus equipos y operaciones de alquiler. Este Sprint busca fortalecer la confianza en MaquiGest, facilitar la comprensión de sus funcionalidades y mejorar la experiencia de los usuarios al gestionar información relevante para sus actividades.**Esto se confirmará cuando** los visitantes puedan consultar la información pública del producto y conocer sus funcionalidades y planes disponibles, y cuando los usuarios registrados puedan acceder a sus cuentas, recuperar sus credenciales y utilizar las funcionalidades implementadas para consultar y gestionar la información de maquinaria, alquileres y mantenimiento, de acuerdo con los módulos disponibles en la plataforma.|
@@ -5600,7 +5600,7 @@ Siguiendo la organización utilizada en el Sprint 2, cada historia se descompone
 
 #### Seguimiento y resultados del Sprint Backlog
 
-El Sprint Backlog 4 comprende las siete historias de usuario de la épica EP09 (US36–US42) y la Technical Story TS11, que proporciona la integración transversal para el envío de correos transaccionales. Estas historias se desglosan en 29 tareas, distribuidas entre cuatro integrantes del equipo
+El Sprint Backlog 4 comprende las siete historias de usuario de la épica EP09 (US36–US42) y la Technical Story TS11, que proporciona la integración transversal para el envío de correos transaccionales. Estas historias se desglosan en 29 tareas, distribuidas entre tres integrantes del equipo
 
 | Status | Cantidad de tareas | Porcentaje |
 |---|---:|---:|
@@ -5799,7 +5799,7 @@ Como resultado del proceso de integración, se prepararon las versiones del back
 | maquigest-webapp | v3.0.0 | main | 679f288 | 24/11/2026 |
 | maquigest-website | v4.0.0 | main | 9659833 | 28/11/2026 |
 
-Estas referencias permiten identificar las versiones preparadas para su publicación. La configuración del despliegue y las evidencias de funcionamiento de los servicios en la nube se desarrollan en la sección 5.2.3.7. Software Deployment.
+Estas referencias permiten identificar las versiones preparadas para su publicación. La configuración del despliegue y las evidencias de funcionamiento de los servicios en la nube se desarrollan en la sección 5.2.4.7. Software Deployment.
 
 #### Resultados del desarrollo
 
@@ -5904,7 +5904,7 @@ La configuración y actualización de OpenAPI se respaldan mediante los siguient
 |---|---|---|---|
 | maquigest-platform | [d68047a](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/d68047a) | `feat(shared): configure OpenAPI and virtual threads.` | Configuración de OpenAPI en la infraestructura compartida. |
 | maquigest-platform | [986e956](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/986e956) | `test(ddd): close final architecture and API regression` | Verificaciones de arquitectura y regresión de la API. |
-| maquigest-platform | [c33b034](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/c33b034) | `fix(openapi): use relative server URL for Swagger UI` | Actualización de la configuración de OpenAPI en producción. |
+| maquigest-platform | [c33b034](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/c33b034) | `Merge final architecture refinement into main` | Integracion merge final de develop a main. |
 
 #### Resultados de la documentación de servicios
 
@@ -5989,7 +5989,7 @@ La distribución de commits registrada para el Sprint 4 fue la siguiente:
 | Carlos Augusto Paredes Chávez  | `CarlossUPC`        | 16          |
 | **Total**                      |                     | **108**     |
 
-Las estadísticas permiten observar la participación de los cuatro integrantes en el desarrollo del backend de MaquiGest. Las contribuciones estuvieron relacionadas con la implementación de los módulos principales, la integración de los servicios REST y los componentes técnicos necesarios para el funcionamiento de la plataforma.
+Las estadísticas permiten observar la participación de los tres integrantes en el desarrollo del backend de MaquiGest. Las contribuciones estuvieron relacionadas con la implementación de los módulos principales, la integración de los servicios REST y los componentes técnicos necesarios para el funcionamiento de la plataforma.
 
 <p align="center">
   <img src="./assets/md-images-chapter5/teamcolabo8.png"
@@ -6345,7 +6345,6 @@ De manera paralela, se actualizaron los artefactos de analisis, modelado y docum
 8. **Conservar un proceso de publicación y versionamiento controlado.** Continuar utilizando GitFlow, Pull Requests, ramas release y tags basados en Semantic Versioning para mantener la trazabilidad de las versiones publicadas. Asimismo, verificar la sincronización entre las ramas develop y main antes de realizar nuevos despliegues.
 9. **Mantener la trazabilidad entre requisitos, implementación y evidencias.** Continuar relacionando las User Stories, Technical Stories, Product Backlog, Sprint Backlog, commits, Pull Requests, endpoints REST, pruebas y evidencias del informe, de manera que cada avance funcional pueda identificarse y verificarse durante las siguientes evaluaciones.
 10. **Priorizar la estabilización de MaquiGest antes de la entrega final.** Concentrar los esfuerzos en corregir las observaciones pendientes, validar los principales procesos de negocio, revisar la experiencia de usuario y consolidar las evidencias técnicas y audiovisuales del producto, evitando incorporar nuevas funcionalidades que puedan comprometer el alcance o la estabilidad de la plataforma.
-11. **Implementar funcionalidades que ya fueron desarrolladas.** Implementar funciones ya desarrolladas como recuperacion de contraseña, verificación de correo y notificaciones.
 
 ---
 
