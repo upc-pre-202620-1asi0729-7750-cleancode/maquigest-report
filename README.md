@@ -305,9 +305,9 @@ A continuación, se presenta el repositorio utilizado para la elaboración colab
             - [5.2.3.7. Software Deployment Evidence for Sprint Review](#5237-software-deployment-evidence-for-sprint-review)
             - [5.2.3.8. Team Collaboration Insights during Sprint](#5238-team-collaboration-insights-during-sprint)
         - [5.2.4. Sprint 4](#524-sprint-4)
-            - [5.2.4.1. Sprint Planning 3](#5241-sprint-planning-4)
+            - [5.2.4.1. Sprint Planning 4](#5241-sprint-planning-4)
             - [5.2.4.2. Aspect Leaders and Collaborators](#5242-aspect-leaders-and-collaborators)
-            - [5.2.4.3. Sprint Backlog 3](#5243-sprint-backlog-4)
+            - [5.2.4.3. Sprint Backlog 4](#5243-sprint-backlog-4)
             - [5.2.4.4. Development Evidence for Sprint Review](#5244-development-evidence-for-sprint-review)
             - [5.2.4.5. Execution Evidence for Sprint Review](#5245-execution-evidence-for-sprint-review)
             - [5.2.4.6. Services Documentation Evidence for Sprint Review](#5246-services-documentation-evidence-for-sprint-review)
@@ -5015,23 +5015,39 @@ La tabla mantiene las columnas solicitadas en el enunciado oficial del proyecto.
 |---|---|
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
-|---|---|---|---|---|---:|---|---|
-| TS01 | Exposición de servicios REST | TS01 | Exponer API REST de MaquiGest | Configurar la infraestructura necesaria para publicar los servicios REST de los módulos de la plataforma. | 12 | James Caleb | Done |
-| TS02 | Gestión de perfiles empresariales | TS02 | Implementar servicios REST de perfiles | Desarrollar operaciones para registrar, consultar y administrar la información de las empresas. | 14 | Bruno | Done |
-| TS03 | Gestión de maquinaria | TS03 | Implementar servicios REST de maquinaria | Desarrollar operaciones para registrar, consultar, actualizar y administrar equipos de construcción. | 20 | Miroslav | Done |
-| TS04 | Disponibilidad de maquinaria | TS04 | Consultar disponibilidad de equipos | Implementar consultas y validaciones de disponibilidad relacionadas con las operaciones de alquiler. | 12 | Miroslav | Done |
-| TS05 | Solicitudes de alquiler | TS05 | Gestionar solicitudes de alquiler | Implementar operaciones para registrar, consultar y gestionar solicitudes de alquiler de equipos. | 20 | CarlossUPC | Done |
-| TS06 | Reservas y estados de alquiler | TS06 | Gestionar reservas y estados | Desarrollar operaciones para administrar las reservas y las transiciones de estado durante el alquiler. | 18 | CarlossUPC | Done |
-| TS07 | Entregas y devoluciones | TS07 | Gestionar entregas y devoluciones | Implementar operaciones para registrar la entrega y devolución de maquinaria, considerando las reglas del ciclo de alquiler. | 16 | CarlossUPC | Done |
-| TS08 | Mantenimiento e incidencias | TS08 | Implementar servicios de mantenimiento | Desarrollar operaciones para registrar incidencias, gestionar mantenimientos y consultar el historial correspondiente. | 24 | CarlossUPC | Done |
-| TS09 | Planes y suscripciones | TS09 | Implementar servicios de suscripciones | Desarrollar operaciones para consultar planes y gestionar el ciclo de vida de las suscripciones. | 16 | Miroslav | Done |
-| TS10 | Autenticación y autorización | TS10 | Implementar autenticación y seguridad | Desarrollar el registro e inicio de sesión, la autenticación JWT y las restricciones de acceso correspondientes. | 20 | Bruno | Done |
-| TS11 | Notificaciones transaccionales | TS11 | Integrar SendGrid | Integrar un servicio externo para el envío de notificaciones transaccionales relacionadas con las operaciones de MaquiGest. | 12 | Sin asignación confirmada | To-Do |
-| TS12 | Persistencia de información | TS12 | Implementar persistencia JPA y MySQL | Configurar entidades de persistencia, repositorios y adaptadores para almacenar información del dominio. | 20 | James Caleb | Done |
-| TS13 | Validación de solicitudes | TS13 | Validar requests de la API REST | Incorporar validaciones para los datos recibidos por los endpoints y controlar solicitudes incorrectas. | 12 | James Caleb | Done |
-| TS14 | Gestión de errores HTTP | TS14 | Estandarizar respuestas y errores | Implementar respuestas HTTP apropiadas y mecanismos de gestión de excepciones. | 12 | James Caleb | Done |
-| TS15 | Documentación de servicios | TS15 | Documentar API mediante OpenAPI | Configurar Springdoc OpenAPI y Swagger UI para documentar los recursos REST disponibles. | 10 | James Caleb | Done |
-| TS16 | Servicios de mapas | TS16 | Integrar servicios de mapas | Incorporar servicios geográficos externos para apoyar los procesos de entrega y devolución de maquinaria. | 16 | Sin asignación confirmada | To-Do |
+| :---: | :--- | :---: | :--- | :--- | :---: | :--- | :---: |
+| TS01 | Exposición de servicios REST | T3-01 | Configurar estructura de la API REST | Preparar la estructura y configuración inicial para exponer los recursos REST de MaquiGest. | 6 | Delgado Perez, James Caleb | Done |
+| TS01 | Exposición de servicios REST | T3-02 | Publicar y verificar endpoints | Habilitar los endpoints de los módulos y comprobar que respondan mediante HTTP. | 6 | Delgado Perez, James Caleb | Done |
+| TS02 | Gestión de perfiles empresariales | T3-03 | Implementar operaciones de perfiles | Desarrollar los servicios para registrar y actualizar la información de los perfiles empresariales. | 7 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| TS02 | Gestión de perfiles empresariales | T3-04 | Implementar consultas de perfiles | Permitir consultar los perfiles empresariales mediante los criterios requeridos por la aplicación. | 7 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| TS03 | Gestión de maquinaria | T3-05 | Implementar registro y actualización de equipos | Desarrollar las operaciones para registrar maquinaria y modificar su información. | 10 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS03 | Gestión de maquinaria | T3-06 | Implementar consulta y eliminación de equipos | Desarrollar las operaciones para consultar los equipos registrados y eliminarlos cuando corresponda. | 10 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS04 | Disponibilidad de maquinaria | T3-07 | Implementar consulta de disponibilidad | Desarrollar la operación que permite consultar la disponibilidad de una maquinaria. | 6 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS04 | Disponibilidad de maquinaria | T3-08 | Validar periodos y bloqueos | Incorporar las validaciones necesarias para evaluar la disponibilidad durante un periodo solicitado. | 6 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS05 | Solicitudes de alquiler | T3-09 | Implementar registro de solicitudes | Desarrollar la operación para registrar una nueva solicitud de alquiler. | 10 | Paredes Chávez, Carlos Augusto | Done |
+| TS05 | Solicitudes de alquiler | T3-10 | Implementar consulta y gestión de solicitudes | Permitir consultar solicitudes y ejecutar las operaciones de gestión correspondientes. | 10 | Paredes Chávez, Carlos Augusto | Done |
+| TS06 | Reservas y estados de alquiler | T3-11 | Implementar gestión de reservas | Desarrollar las operaciones necesarias para reservar maquinaria durante un periodo. | 9 | Paredes Chávez, Carlos Augusto | Done |
+| TS06 | Reservas y estados de alquiler | T3-12 | Implementar transiciones de estado | Incorporar las reglas para actualizar los estados de las operaciones de alquiler. | 9 | Paredes Chávez, Carlos Augusto | Done |
+| TS07 | Entregas y devoluciones | T3-13 | Implementar registro de entregas | Desarrollar la operación para registrar la entrega de maquinaria asociada a un alquiler. | 8 | Paredes Chávez, Carlos Augusto | Done |
+| TS07 | Entregas y devoluciones | T3-14 | Implementar registro de devoluciones | Desarrollar la operación para registrar la devolución y actualizar la información del alquiler. | 8 | Paredes Chávez, Carlos Augusto | Done |
+| TS08 | Mantenimiento e incidencias | T3-15 | Implementar registro de mantenimientos | Desarrollar las operaciones para registrar y actualizar intervenciones de mantenimiento. | 12 | Paredes Chávez, Carlos Augusto | Done |
+| TS08 | Mantenimiento e incidencias | T3-16 | Implementar gestión de incidencias e historial | Permitir registrar incidencias y consultar la información histórica relacionada con los equipos. | 12 | Paredes Chávez, Carlos Augusto | Done |
+| TS09 | Planes y suscripciones | T3-17 | Implementar consulta de planes | Desarrollar el servicio para consultar los planes de suscripción disponibles. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS09 | Planes y suscripciones | T3-18 | Implementar gestión de suscripciones | Desarrollar las operaciones para crear, modificar y cancelar suscripciones de usuarios. | 8 | Manosalva Tovar, Miroslav Oscar | Done |
+| TS10 | Autenticación y autorización | T3-19 | Implementar registro e inicio de sesión | Desarrollar los servicios de registro de usuario y autenticación de credenciales. | 10 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| TS10 | Autenticación y autorización | T3-20 | Configurar JWT y control de acceso | Incorporar la generación y validación de tokens JWT y las restricciones de acceso a los recursos. | 10 | Montalvo Vasquez, Bruno Rodrigo | Done |
+| TS11 | Notificaciones transaccionales | T3-21 | Configurar conexión con SendGrid | Preparar la configuración necesaria para conectar MaquiGest con el servicio externo SendGrid. | 6 | Sin asignación confirmada | To-Do |
+| TS11 | Notificaciones transaccionales | T3-22 | Implementar envío de correos transaccionales | Desarrollar el mecanismo de envío y manejo de errores para las notificaciones por correo. | 6 | Sin asignación confirmada | To-Do |
+| TS12 | Persistencia de información | T3-23 | Configurar entidades y mapeos JPA | Definir las entidades de persistencia y sus correspondencias con la información del dominio. | 10 | Delgado Perez, James Caleb | Done |
+| TS12 | Persistencia de información | T3-24 | Implementar repositorios y conexión MySQL | Configurar repositorios y la conexión necesaria para almacenar y recuperar información. | 10 | Delgado Perez, James Caleb | Done |
+| TS13 | Validación de solicitudes | T3-25 | Incorporar validaciones de entrada | Definir y aplicar reglas de validación para los datos recibidos por los endpoints. | 6 | Delgado Perez, James Caleb | Done |
+| TS13 | Validación de solicitudes | T3-26 | Gestionar solicitudes inválidas | Controlar los datos que no cumplen las reglas y comunicar los errores de validación. | 6 | Delgado Perez, James Caleb | Done |
+| TS14 | Gestión de errores HTTP | T3-27 | Implementar manejo centralizado de excepciones | Incorporar mecanismos para capturar y procesar excepciones generadas por la API. | 6 | Delgado Perez, James Caleb | Done |
+| TS14 | Gestión de errores HTTP | T3-28 | Estandarizar respuestas HTTP | Unificar los formatos y códigos de respuesta para operaciones exitosas y fallidas. | 6 | Delgado Perez, James Caleb | Done |
+| TS15 | Documentación de servicios | T3-29 | Configurar documentación OpenAPI | Incorporar la configuración necesaria para generar la documentación de los servicios REST. | 5 | Delgado Perez, James Caleb | Done |
+| TS15 | Documentación de servicios | T3-30 | Publicar y revisar Swagger UI | Habilitar la interfaz de documentación y verificar la descripción de los endpoints disponibles. | 5 | Delgado Perez, James Caleb | Done |
+| TS16 | Servicios de mapas | T3-31 | Evaluar e incorporar proveedor de mapas | Preparar la integración con un proveedor geográfico para apoyar la ubicación de operaciones de entrega y devolución. | 8 | Sin asignación confirmada | To-Do |
+| TS16 | Servicios de mapas | T3-32 | Implementar visualización y validación geográfica | Desarrollar el consumo de los servicios de mapas y comprobar la información geográfica utilizada. | 8 | Sin asignación confirmada | To-Do |
 
 #### Seguimiento y resultados del Sprint Backlog
 
@@ -5042,8 +5058,8 @@ El estado registrado en las evidencias del tablero Trello permite identificar el
 | To-Do | 2 | 12,5 % |
 | In-Progress | 0 | 0 % |
 | Review | 0 | 0 % |
-| Done | 14 | 87,5 % |
-| **Total** | **16** | **100 %** |
+| Done | 30 | 87,5 % |
+| **Total** | **32** | **100 %** |
 
 De acuerdo con estos registros, 14 de las 16 Technical Stories se encontraban en estado Done, lo que representa un avance del 87,5 % respecto al número total de tarjetas del Sprint Backlog.
 
@@ -5538,11 +5554,11 @@ La planificación comprendió la implementación de servicios para autenticació
 
 Para organizar y supervisar el avance de estas actividades se utilizó Trello, mediante un tablero denominado **Spring Backlog 3 - MaquiGest**, estructurado bajo un flujo Kanban con las listas To-Do, In-Progress, Review y Done.
 
-**Sprint Goal:** Implementar e integrar los servicios principales del backend de MaquiGest con la Web Application y la base de datos MySQL, permitiendo la ejecución de operaciones reales mediante endpoints REST y reduciendo la dependencia de los servicios simulados.
+**Sprint Goal:** Corregir y actualizar los servicios principales del backend de MaquiGest con la Web Application y la base de datos MySQL, permitiendo la ejecución de operaciones reales mediante endpoints REST y reduciendo la dependencia de los servicios simulados.
 
 **Sprint Backlog Board:** Pendiente de incorporar el enlace compartido del tablero Trello.
 
-#### Evidencias del Sprint Backlog 3
+#### Evidencias del Sprint Backlog 4
 
 Las siguientes capturas muestran la organización del Sprint Backlog 3, sus Technical Stories y el estado de avance de las actividades registradas por el equipo.
 
