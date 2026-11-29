@@ -3689,29 +3689,47 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 ![Class Diagram — IAM Domain](./assets/md-images-chapter4/iam-domain.png)
 
-**Explicación del Proceso:** Representa `User` como Aggregate Root, `Role` como entidad de catálogo y los Value Objects asociados a identidad, credenciales y estados.
+**Explicación del Proceso:** Representa los agregados User, EmailVerification, PasswordRecovery y Notification, la entidad Role, sus Value Objects, enumeraciones, eventos y contratos de persistencia.
 
-**Conexión de la Capa:** Domain define las reglas de identidad, usuarios y roles mediante un modelo independiente de las tecnologías de autenticación.
+**Conexión de la Capa:** Domain encapsula las reglas de identidad, usuarios, roles, verificación de correo electrónico, recuperación de contraseña y notificaciones, manteniendo su independencia respecto a las tecnologías de autenticación y persistencia.
 
 #### A.1. User Aggregate
 
 ![Class Diagram — IAM Domain User Aggregate](./assets/md-images-chapter4/iam-domain-user-aggregate.png)
 
-**Descripción:** Detalla el agregado `User`, sus credenciales, roles, estados, operaciones y Value Objects asociados.
+**Descripción:** Detalla el agregado User, sus credenciales, roles, estados, operaciones de verificación, actualización de contraseña y eventos de registro.
+
+#### A.2. EmailVerification Aggregate
+
+![Class Diagram — IAM Domain EmailVerification Aggregate](./assets/md-images-chapter4/iam-domain-email-verification-aggregate.png)
+
+**Descripción:** Representa el agregado EmailVerification, encargado de gestionar la verificación de correo electrónico mediante tokens, periodos de vigencia, reglas de reemisión y consumo único.
+
+#### A.3. PasswordRecovery Aggregate
+
+![Class Diagram — IAM Domain PasswordRecovery Aggregate](./assets/md-images-chapter4/iam-domain-password-recovery-aggregate.png)
+
+**Descripción:** Representa el agregado PasswordRecovery, encargado de gestionar la recuperación de contraseñas mediante tokens seguros, periodos de vigencia y reglas de validación y consumo.
+
+#### A.4. Notification Aggregate
+
+![Class Diagram — IAM Domain Notification Aggregate](./assets/md-images-chapter4/iam-domain-notification-aggregate.png)
+
+**Descripción:** Representa el agregado Notification, encargado de gestionar las notificaciones de registro de cuentas, sus identificadores, estados de lectura, Value Objects y mecanismos de deduplicación.
 
 ### B. Application Layer
 
 ![Class Diagram — IAM Application](./assets/md-images-chapter4/iam-application.png)
 
-**Explicación del Proceso:** Presenta los servicios de registro, autenticación, gestión de usuarios y roles, junto con los puertos de aplicación.
+**Explicación del Proceso:** Presenta los servicios de comandos y consultas, puertos, ejecutores transaccionales y event handlers utilizados para gestionar identidad, autenticación, verificación, recuperación de contraseña y notificaciones.
 
-**Conexión de la Capa:** Application coordina las reglas de Domain y utiliza contratos para acceder a los mecanismos de autenticación e identidad.
+**Conexión de la Capa:** Application coordina los casos de uso de identidad y acceso mediante servicios de comandos y consultas, ejecutores transaccionales, eventos y contratos de integración.
 
 ### C. Infrastructure Layer
 
 ![Class Diagram — IAM Infrastructure](./assets/md-images-chapter4/iam-infrastructure.png)
 
-**Explicación del Proceso:** Presenta los componentes técnicos de autenticación, persistencia JPA y adaptación de repositorios.
+**Conexión de la Capa:** Infrastructure implementa los mecanismos de autenticación, codificación de contraseñas, generación de tokens, persistencia de información y comunicación con el servicio de correo electrónico.
 
 **Conexión de la Capa:** Infrastructure implementa los mecanismos necesarios para autenticar usuarios y persistir información de identidad.
 
@@ -3719,19 +3737,19 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 ![Class Diagram — IAM Infrastructure Packages](./assets/md-images-chapter4/iam-infrastructure-packages.png)
 
-**Descripción:** Representa la organización de los paquetes de infraestructura y sus dependencias relacionadas con autenticación y persistencia.
+**Descripción:** Representa la organización y las dependencias de los paquetes de autenticación, persistencia, conversión de Value Objects e integración externa.
 
 #### C.2. Infrastructure Persistence
 
 ![Class Diagram — IAM Infrastructure Persistence](./assets/md-images-chapter4/iam-infrastructure-persistence.png)
 
-**Descripción:** Detalla las entidades JPA, repositorios, assemblers y adaptadores utilizados para persistir usuarios y roles.
+**Descripción:** Detalla las entidades JPA, repositorios, assemblers, converters y adaptadores utilizados para persistir usuarios, roles, verificaciones, recuperaciones y notificaciones.
 
 #### C.3. Infrastructure Authentication
 
 ![Class Diagram — IAM Infrastructure Authentication](./assets/md-images-chapter4/iam-infrastructure-authentication.png)
 
-**Descripción:** Presenta los componentes de Spring Security, JWT y BCrypt utilizados para la autenticación y gestión segura de credenciales.
+**Descripción:** Presenta los componentes de Spring Security, JWT y BCrypt utilizados para autenticar usuarios, validar credenciales y controlar el acceso según el estado de las cuentas.
 
 ### D. Interfaces Layer
 
@@ -3739,25 +3757,25 @@ Para facilitar su comprensión, los diagramas se organizan en cuatro capas: Doma
 
 **Explicación del Proceso:** Presenta los controladores REST, recursos, transformadores y contratos de integración publicados por IAM.
 
-**Conexión de la Capa:** Interfaces expone las funcionalidades de identidad y autenticación, manteniendo encapsulado el modelo interno del contexto.
+**Conexión de la Capa:** Interfaces expone las funcionalidades de identidad y acceso mediante controladores REST y contratos publicados, manteniendo encapsulado el modelo interno del Bounded Context.
 
 #### D.1. Interfaces Packages
 
 ![Class Diagram — IAM Interfaces Packages](./assets/md-images-chapter4/iam-interfaces-packages.png)
 
-**Descripción:** Muestra la organización de los paquetes de Interfaces y sus dependencias relacionadas con REST e integración entre contextos.
+**Descripción:** Representa la organización y las dependencias de los paquetes REST, recursos, transformadores, servicios de aplicación y contratos de integración.
 
 #### D.2. Interfaces REST
 
 ![Class Diagram — IAM Interfaces REST](./assets/md-images-chapter4/iam-interfaces-rest.png)
 
-**Descripción:** Detalla los controladores REST, recursos y transformadores utilizados en los procesos de registro, autenticación y consulta de usuarios.
+**Descripción:** Detalla los contratos HTTP utilizados para el registro, autenticación, consulta de identidad, verificación de correo, recuperación de contraseña y gestión de notificaciones.
 
 #### D.3. Interfaces ACL
 
 ![Class Diagram — IAM Interfaces ACL](./assets/md-images-chapter4/iam-interfaces-acl.png)
 
-**Descripción:** Presenta los contratos publicados por IAM para proporcionar información de identidad a otros Bounded Contexts.
+**Descripción:** Presenta los contratos publicados por IAM para proporcionar información de identidad, directorio empresarial y elegibilidad de suscriptores a otros Bounded Contexts.
 
 ## Profiles
 
