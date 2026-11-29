@@ -5641,7 +5641,7 @@ Durante el Sprint 4, el equipo CleanCode realizó un repaso y una corrección in
 
 #### Repositorios utilizados
 
-Los principales repositorios relacionados con el desarrollo técnico del Sprint 3 son los siguientes:
+Los principales repositorios relacionados con el desarrollo técnico del Sprint 4 son los siguientes:
 
 **Backend — MaquiGest Platform**
 
@@ -5668,21 +5668,9 @@ Se utilizaron las siguientes categorías de ramas:
 
 Este procedimiento permitió mantener separados los cambios en desarrollo y las versiones destinadas al despliegue, facilitando la revisión de commits y la integración del trabajo de los integrantes.
 
-#### Implementación de los Bounded Contexts
+#### Implementación de notififaciones aggregate en Bounded Contexts
 
-La solución backend se estructuró mediante seis Bounded Contexts principales y un módulo transversal denominado shared.
-
-| Bounded Context | Responsabilidad principal | Evidencia de desarrollo |
-|---|---|---|
-| IAM | Gestionar el registro de usuarios, autenticación, autorización y acceso seguro. | Servicios de registro, autenticación y configuración JWT. |
-| Profiles | Administrar la información de las empresas constructoras y de alquiler. | Endpoints y recursos REST para perfiles empresariales. |
-| Inventory | Gestionar equipos, características y disponibilidad de maquinaria. | Endpoints de maquinaria y validaciones de disponibilidad. |
-| Rentals | Gestionar solicitudes, reservas, alquileres, entregas y devoluciones. | Servicios REST del ciclo de alquiler y sus transiciones. |
-| Maintenance | Registrar incidencias, mantenimientos e historial de equipos. | Endpoints de incidencias y mantenimiento. |
-| Subscriptions | Administrar planes y operaciones del ciclo de suscripciones. | Servicios REST de planes y suscripciones. |
-| shared | Proporcionar mecanismos técnicos y contratos transversales. | Configuración común, documentación OpenAPI y manejo de aspectos compartidos. |
-
-La organización mediante Bounded Contexts permitió separar las responsabilidades del negocio y reducir dependencias directas entre los módulos. Asimismo, se realizaron mejoras de integración utilizando Published Language y Anti-Corruption Layer (ACL), especialmente en las operaciones que requerían comunicación entre contextos.
+Agregamos notifacaiones aggregate a los boundend context existentes que requieren uso de notificaciones a la falta de la implementacion de un bounded context de notificaciones que se justificara mediante un ADR.
 
 #### Git Commit Evidence
 
@@ -5692,7 +5680,7 @@ Los mensajes de commit se mantienen en su idioma original para preservar la traz
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 |---|---|---|---|---|---|
-| maquigest-platform | feature/setup-platform-configuration | [25b0bc7](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/25b0bc724e397d79ef70bc0813a17760d9fcd76a) | build: configure maven and project dependencies. | Configure Java 27, Spring Boot 4.1.2, Maven Wrapper 3.9.11, and the dependencies required by the Learning Center architecture. | 2026-11-03 |
+| maquigest-platform | Merge final architecture refinement into main | [25b0bc7](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/25b0bc724e397d79ef70bc0813a17760d9fcd76a) | build: configure maven and project dependencies. | Configure Java 27, Spring Boot 4.1.2, Maven Wrapper 3.9.11, and the dependencies required by the Learning Center architecture. | 2026-11-03 |
 | maquigest-platform | feature/shared-bounded-context | [d68047a](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/d68047a42db8f0110a76ee1e409fe1584213e5df) | feat(shared): configure OpenAPI and virtual threads. | Configure API documentation and virtual-thread execution following the Learning Center architecture. | 2026-11-03 |
 | maquigest-platform | feature/iam-authentication | [527c024](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/527c0249e343ccea5acf7efcbca0761ca5d93b63) | feat(iam): expose company registration REST endpoint. | Provide the sign-up endpoint and response resources compatible with MaquiGest WebApp. | 2026-11-03 |
 | maquigest-platform | feature/equipment-management | [2149006](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/214900625a7a87f373f6a666b83f8b94c1b39254) | feat(inventory): expose equipment management REST endpoints. | Implement equipment registration, listing, details, updates, deletion and availability endpoints with ownership checks and HTTP responses. | 2026-11-03 |
@@ -5706,6 +5694,79 @@ Los mensajes de commit se mantienen en su idioma original para preservar la traz
 | maquigest-platform | feature/maintenance-safe-reactivation-20261111-231517 | [022b058](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/022b05814daa68d1566de0ac0db777e07ad22e00) | feat(maintenance): support return-based reactivation through rentals ACL | Sin cuerpo de commit. | 2026-11-11 |
 | maquigest-platform | release/v1.0.0 | [940f7fa](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/940f7fa5834a50e9078546042148381bf1bcf404) | build: configure Java 27 for Northflank | Sin cuerpo de commit. | 2026-11-12 |
 | maquigest-platform | main | [601a991](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/601a991f2aa7466b8772d7b762945ae6a007a3d5) | Merge pull request #13 from upc-pre-202620-1asi0729-7750-cleancode/release/v1.0.0 | build: configure Java 27 for Northflank deployment | 2026-11-12 |
+| maquigest-platform | main | [acfb30b](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/acfb30b) | chore(release): bump version to 2.0.0. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [3a71913](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/3a71913) | Merge branch 'release/v2.0.0' into main | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [57148a4](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/57148a4) | Merge branch 'release/v2.0.0' into main | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [89097ca](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/89097ca) | feat(subscriptions): expose active provider identifiers for marketplace access | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [12e1bf4](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/12e1bf4) | fix(subscriptions): restrict subscription reads to authenticated owners | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [1c3a0fa](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/1c3a0fa) | refactor(domain): protect user roles and equipment availability block invariants | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [5885ef0](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/5885ef0) | refactor(domain): model external identities with context-specific value objects | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [da8b5ab](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/da8b5ab) | refactor(domain): encapsulate business primitives in immutable value objects | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [012c3e1](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/012c3e1) | refactor(application): standardize CQRS command and query handle methods | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [b2466fc](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/b2466fc) | refactor(domain): enforce structural validation in CQRS commands and queries | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [933301a](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/933301a) | refactor(application): enforce result pattern across all command services | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [3eb2268](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/3eb2268) | refactor(interfaces): centralize problem details and sanitize internal errors | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [06a0f74](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/06a0f74) | refactor(infrastructure): standardize JPA persistence repository naming | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [4cc38c2](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/4cc38c2) | test(infrastructure): verify JPA auditing and document persistence exceptions | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [232b86b](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/232b86b) | feat(iam): model and persist email verification grants. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [eaaaf3d](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/eaaaf3d) | feat(iam): require email verification for new accounts when enabled. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [8d48c10](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/8d48c10) | test(iam): verify email confirmation and single use. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [62d3ed0](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/62d3ed0) | feat(subscriptions): model and persist subscription checkout attempts. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [43a9cbe](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/43a9cbe) | feat(subscriptions): activate subscriptions only after verified Stripe payments. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [8e5163b](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/8e5163b) | test(subscriptions): verify checkout settlement and webhook signatures. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [7ceba8a](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/7ceba8a) | fix(subscriptions): accept claimable Stripe sandbox test keys. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [1c27e9d](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/1c27e9d) | fix(subscriptions): migrate checkout payment methods to Stripe Endive. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [49094c0](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/49094c0) | feat(rentals): integrate Google Maps location planning for deliveries and returns. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [1192400](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/1192400) | test(rentals): verify geographic lookup security and provider failure handling. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [3c609d7](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/3c609d7) | fix(notifications): preserve read timestamp precision across persistence. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [23fb87c](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/23fb87c) | test(rentals): verify utf-8 geocoding response addresses. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [882350b](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/882350b) | docs(platform): add readme. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [19f6b6c](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/19f6b6c) | test(subscriptions): verify notification events and rest ownership. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [c33d429](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/c33d429) | feat(iam): add notification domain persistence and cqrs. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [8f24d2c](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/8f24d2c) | feat(iam): connect notification domain events. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [7c8570f](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/7c8570f) | feat(iam): expose recipient scoped localized notification resources. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [93d0a2b](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/93d0a2b) | test(iam): verify notification events and rest ownership. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [47a3bdb](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/47a3bdb) | feat(shared): add configurable SendGrid email transport. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [2f390c7](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/2f390c7) | feat(rentals): request email delivery after notification persistence. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [aa3420a](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/aa3420a) | feat(rentals): deliver rental notification emails after commit. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [498fcd6](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/498fcd6) | test(rentals): verify SendGrid contract and transactional email delivery. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [a4587c6](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/a4587c6) | feat(iam): model and persist single-use password recovery grants. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [754193c](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/754193c) | feat(iam): implement secure password recovery commands and rest endpoints. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [4a4f5d3](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/4a4f5d3) | test(iam): verify recovery expiry and transactional single use. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [c014c1c](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/c014c1c) | feat(profiles): connect notification domain events. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [50de66b](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/50de66b) | feat(profiles): expose recipient scoped localized notification resources. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [23bddda](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/23bddda) | test(profiles): verify notification events and rest ownership. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [a794d49](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/a794d49) | feat(inventory): add notification domain persistence and cqrs. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [2484b5f](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/2484b5f) | feat(inventory): connect notification domain events. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [2ef6587](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/2ef6587) | feat(inventory): expose recipient scoped localized notification resources. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [e06da75](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/e06da75) | test(inventory): verify notification events and rest ownership. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [779d8f9](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/779d8f9) | feat(maintenance): add notification domain persistence and cqrs. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [ffa6842](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/ffa6842) | feat(maintenance): connect notification domain events. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [639cceb](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/639cceb) | feat(maintenance): expose recipient scoped localized notification resources. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [e328b75](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/e328b75) | test(maintenance): verify notification events and rest ownership. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [5615f31](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/5615f31) | feat(subscriptions): add notification domain persistence and cqrs. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [93a3b18](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/93a3b18) | feat(subscriptions): connect notification domain events. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [af6cbc8](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/af6cbc8) | feat(subscriptions): expose recipient scoped localized notification resources. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [455a7e7](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/455a7e7) | test(rentals): verify notification domain and persistence. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [8b6124a](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/8b6124a) | feat(rentals): publish rental request creation and rejection events. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [eadf58e](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/eadf58e) | feat(rentals): handle rental events and persist notifications. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [9def535](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/9def535) | test(rentals): verify notification event integration and rollback. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [a9d5150](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/a9d5150) | feat(rentals): add recipient scoped notification queries. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [f7c8d07](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/f7c8d07) | feat(rentals): add mark notification as read command. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [dc6977d](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/dc6977d) | feat(rentals): expose secured localized notification resources. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [261bd8b](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/261bd8b) | test(rentals): verify notification rest ownership and read lifecycle. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [7106a97](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/7106a97) | feat(profiles): add notification domain persistence and cqrs. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [06b2bfc](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/06b2bfc) | feat(rentals): add notification domain model and repository port. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [4f91ad7](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/4f91ad7) | feat(rentals): add notification persistence adapters. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [d9afc35](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/d9afc35) | feat(rentals): add notification creation command service. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-platform | main | [3693acb](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/3693acb) | refactor(infrastructure): standardize aggregate domain event publication | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-platform | main | [7baa374](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/7baa374) | refactor(application): relocate integration event bridges to application layer | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-platform | main | [1fe599a](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/1fe599a) | refactor(interfaces): standardize REST collection controller naming | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-platform | main | [68b8b01](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/68b8b01) | refactor(interfaces): separate rental request resources and assemblers | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-platform | main | [827162e](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/827162e) | refactor(interfaces): preserve company profile terminology and document authentication contract | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-platform | main | [a2e7de9](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/a2e7de9) | docs: document architecture and notification ownership in Spanish README | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-platform | main | [0e49a0f](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/0e49a0f) | Merge branch 'feature/architecture-refinement' into develop | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-platform | main | [c33b034](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-platform/commit/c33b034) | Merge final architecture refinement into main | Sin cuerpo de commit. | 2026-11-25 |
 | maquigest-webapp | feature/decouple-fake-api | [5e257ec](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/5e257ec) | refactor(frontend): decouple fake API from Angular application | Remove embedded demo API, json-server data and simulated authentication endpoint. Configure HTTP access through the Spring Boot Platform API and update application tests. | 2026-11-03 |
 | maquigest-webapp | feature/us05-password-recovery | [a3abd44](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/a3abd44) | feat(iam): implement password recovery frontend | Add password recovery form, internationalization, validation, and REST integration following the IAM layered architecture. | 2026-11-03 |
 | maquigest-webapp | feature/us26-equipment-history | [73752cb](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/73752cb) | feat(maintenance): implement US26 equipment history frontend | Add equipment history view, REST adapter, domain model, application store, route guards, internationalization, and navigation from inventory. Backend integration remains pending. | 2026-11-03 |
@@ -5718,10 +5779,34 @@ Los mensajes de commit se mantienen en su idioma original para preservar la traz
 | maquigest-webapp | develop | [ddd5382](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/ddd5382) | fix(rentals): improve availability and rental request error messages | Sin cuerpo de commit. | 2026-11-12 |
 | maquigest-webapp | release/v2.0.0 | [42b5991](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/42b5991) | chore(deploy): configure Northflank API proxy for Vercel. | Sin cuerpo de commit. | 2026-11-12 |
 | maquigest-webapp | main | [f341489](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/f341489) | Merge pull request #1 from upc-pre-202620-1asi0729-7750-cleancode/release/v2.0.0 | release: MaquiGest WebApp v2.0.0 | 2026-11-12 |
+| maquigest-webapp | main | [dbe4156](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/dbe4156) | feat(rentals): add notification api and inbox store. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [874f857](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/874f857) | feat(rentals): add localized notification bell to authenticated layout. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [60b1d6b](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/60b1d6b) | test(rentals): verify notification http contracts. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [3ceda42](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/3ceda42) | feat(shared): compose notification inbox sources. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [8f9c34f](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/8f9c34f) | feat(shared): unify notification bell and context filters. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [b06a3d7](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/b06a3d7) | test(shared): verify unified notification inbox contracts. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [eaacdda](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/eaacdda) | feat(iam): integrate password reset form and localized recovery flow. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [f2d1be0](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/f2d1be0) | test(iam): verify password reset api contract. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [55d23d8](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/55d23d8) | feat(iam): integrate localized email verification flow. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [fd11b00](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/fd11b00) | test(iam): verify email verification api contracts. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [5a2d511](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/5a2d511) | fix(iam): prevent native submission of email verification forms. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [2242836](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/2242836) | feat(subscriptions): redirect to Stripe checkout and reconcile payment status. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [684a1a6](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/684a1a6) | test(subscriptions): verify checkout api contracts. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [787c50c](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/787c50c) | feat(rentals): add optional localized location lookup to lifecycle forms. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [bd902f7](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/bd902f7) | test(rentals): verify location lookup contracts and non-submitting form controls. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [14afaf7](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/14afaf7) | fix(iam): recover from invalid and expired browser sessions. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [ac07e11](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/ac07e11) | fix(inventory): remove unused material error import. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [a4737e8](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/a4737e8) | docs(webapp): update readme for real api integration. | Sin cuerpo de commit. | 2026-11-24 |
+| maquigest-webapp | main | [b6d593d](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/b6d593d) | chore(release): bump version to 3.0.0. | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-webapp | main | [91f3eb0](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/91f3eb0) | Merge branch 'release/v3.0.0' into main | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-webapp | main | [0557f47](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/0557f47) | Merge branch 'release/v3.0.0' into main | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-webapp | main | [eeee8f3](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/eeee8f3) | feat(subscriptions): consume active provider identifiers through inventory and rentals ACLs | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-webapp | main | [29691f2](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/29691f2) | Merge branch 'feature/architecture-refinement' into develop | Sin cuerpo de commit. | 2026-11-25 |
+| maquigest-webapp | main | [679f288](https://github.com/upc-pre-202620-1asi0729-7750-cleancode/maquigest-webapp/commit/679f288) | Merge final architecture refinement into main | Sin cuerpo de commit. | 2026-11-25 |
 
 La selección presentada permite identificar los principales cambios técnicos realizados durante el Sprint 3, desde la configuración inicial de los servicios hasta la integración y publicación de las versiones correspondientes.
 
-Los commits de integración y Merge Pull Requests no deben interpretarse como aportes individuales equivalentes a los commits originales de desarrollo. La autoría puede consultarse directamente en GitHub.
+Los commits de integración y Merge Pull Requests no deben interpretarse como aportes individuales equivalentes a los commits originales de desarrollo. La autoría puede consultarse directamente en GitHub.[cite: 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
 
 #### Integración entre backend y Web Application
 
