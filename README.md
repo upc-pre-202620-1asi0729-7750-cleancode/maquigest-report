@@ -6436,7 +6436,7 @@ En este anexo se consolidan los principales recursos audiovisuales utilizados co
 
 En este anexo se registran los usuarios de prueba de cada segmento objetivo para Web Application.
 
-| Correo Electrónico | Tipo de empresa/segmento objetivo |
-|--------------------|-----------------------------------|
-| ajmsy06@gmail.com | Empresa de Alquiler                |
-| calebdelgado1978@gmail.com | Empresa constructora      |
+| Correo Electrónico | Contraseña | Tipo de empresa/segmento objetivo |
+|--------------------|------------|-----------------------------------|
+| ajmsy06@gmail.com | 123456789 | Empresa de Alquiler |
+| calebdelgado1978@gmail.com | 12345678 | Empresa constructora |
